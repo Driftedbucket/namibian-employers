@@ -1,0 +1,39 @@
+{
+  "total": 3,
+  "jobPostings": [
+    {
+      "title": "Contractor",
+      "externalPath": "/job/Windhoek/Contractor_R56098",
+      "bulletFields": [
+        "Windhoek",
+        "Namibia",
+        "R56098",
+        "Fixed Term Contract",
+        "FNB"
+      ]
+    },
+    {
+      "title": "Information Security Specialist",
+      "externalPath": "/job/Windhoek/Information-Security-Specialist_R56066",
+      "bulletFields": [
+        "Windhoek",
+        "Namibia",
+        "R56066",
+        "Permanent",
+        "FNB"
+      ]
+    },
+    {
+      "title": "Senior Business and Commercial Credit Manager",
+      "externalPath": "/job/Windhoek/Senior-Business-and-Commercial-Credit-Manager_R55851",
+      "bulletFields": [
+        "Windhoek",
+        "Namibia",
+        "R55851",
+        "FNB"
+      ]
+    }
+  ],
+  "facets": [],
+  "userAuthenticated": false
+}
