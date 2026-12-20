@@ -13,6 +13,22 @@ include:
     - backend
     - back-end
     - data
+    - database
+    - system administrator
+    - systems administrator
+    - network
+    - cloud
+    - devops
+    - full stack
+    - web
+    - programming
+    - computing
+    - artificial intelligence
+    - business intelligence
+    - It Officer      # "IT" is case-sensitive, so spell out the odd ones
+    - It Intern
+    - It Technician
+    - I.T.
     - analytics
     - machine learning
     - ML
@@ -39,6 +55,9 @@ include:
     - learnership
     - apprentice*
     - talent development
+    - undergraduate
+    - attachment
+    - digital
     - WIL
     - work integrated learning
 
