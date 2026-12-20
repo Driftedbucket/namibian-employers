@@ -5,7 +5,7 @@ import pytest
 
 from watcher.models import Posting
 from watcher.notify import (Health, IssuesNotifier, Item, NotifyError, SmtpNotifier, build_digest,
-                            build_heartbeat, build_issue, make_notifier)
+                            build_heartbeat, build_issue, make_notifier, notify_mode)
 
 ENV = {"SMTP_USER": "me@x.test", "SMTP_PASS": "abcd efgh", "NOTIFY_TO": "you@x.test"}
 
@@ -116,10 +116,12 @@ def test_heartbeat_text():
 
 
 def test_notify_mode():
-    assert isinstance(make_notifier({}), SmtpNotifier)
-    assert isinstance(make_notifier({"NOTIFY_MODE": "Issues"}), IssuesNotifier)
+    assert isinstance(make_notifier("smtp", ENV), SmtpNotifier)
+    assert isinstance(make_notifier(notify_mode({"NOTIFY_MODE": "Issues"}), GH), IssuesNotifier)
+    assert notify_mode({}) == notify_mode({"NOTIFY_MODE": ""}) == "pdf"
+    assert notify_mode({"NOTIFY_MODE": "issues"}, "smtp") == "smtp"
     with pytest.raises(ValueError):
-        make_notifier({"NOTIFY_MODE": "sms"})
+        notify_mode({"NOTIFY_MODE": "sms"})
 
 
 def test_public_issues_do_not_show_contact_details(make_source):

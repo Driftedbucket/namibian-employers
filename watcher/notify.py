@@ -272,11 +272,21 @@ class DryRunNotifier:
         self.out(f"--- WOULD SEND HEARTBEAT ---\nSubject: {subject}\n\n{text}--- END ---")
 
 
-def make_notifier(env: Mapping[str, str] = os.environ, dry_run: bool = False,
+MODES = ("pdf", "smtp", "issues")
+
+
+def notify_mode(env: Mapping[str, str] = os.environ, override: str | None = None) -> str:
+    mode = (override or env.get("NOTIFY_MODE") or "pdf").strip().lower()
+    if mode not in MODES:
+        raise ValueError(f"NOTIFY_MODE must be one of: {', '.join(MODES)}")
+    return mode
+
+
+def make_notifier(mode: str, env: Mapping[str, str] = os.environ, dry_run: bool = False,
                   out: Callable[[str], None] = print) -> Any:
-    mode = (env.get("NOTIFY_MODE") or "smtp").strip().lower()
-    if mode not in ("smtp", "issues"):
-        raise ValueError("NOTIFY_MODE must be 'smtp' or 'issues'")
+    """None in pdf mode: the runner then writes a report instead of sending messages."""
+    if mode == "pdf":
+        return None
     if dry_run:
         return DryRunNotifier(out)
     return SmtpNotifier(env) if mode == "smtp" else IssuesNotifier(env)
