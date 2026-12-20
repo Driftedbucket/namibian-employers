@@ -5,6 +5,7 @@ Options in sources.yaml (all optional):
   link_selector:    CSS of the links that are postings; matching nothing is fine
   link_pattern:     regex the absolute URL must contain (case-insensitive)
   exclude_pattern:  regex on the absolute URL or link text that drops a link
+  page_text:        regex the page must contain, proof that it is the real page even without links
   title_prefix:     put in front of every title, e.g. "Bursary:"
   hash_text:        false for pages whose text changes all the time (default true)
 
@@ -46,6 +47,8 @@ def fetch(source: Source, ctx: FetchContext) -> list[Posting]:
     response = ctx.http.get(source.url)
     soup = parse(response)
     roots = [soup.body or soup]
+    if (proof := options.get("page_text")) and not re.search(proof, text_of(soup), re.I):
+        raise FetchError(f"page_text {proof!r} is not on {response.url}")
     if selector := options.get("content_selector"):
         roots = soup.select(selector)
         if not roots:
@@ -57,6 +60,7 @@ def fetch(source: Source, ctx: FetchContext) -> list[Posting]:
 
     url_of = {id(link): normalise_url(url) for link, url in links}
     best: dict[str, tuple[tuple[int, int], Posting]] = {}
+    others: list[Posting] = []
     for link, url in links:
         card = _container(link, url_of)
         rank, title = _title(link, url, card)
@@ -66,6 +70,9 @@ def fetch(source: Source, ctx: FetchContext) -> list[Posting]:
         posting = Posting(source.id, title, url, _snippet(card, title))
         score = (rank, len(title))
         known = best.get(url_of[id(link)])
+        if known and min(rank, known[0][0]) >= 3 and _different(title, known[1].title):
+            others.append(posting)  # two adverts that share one application link
+            continue
         if known:  # the same advert linked twice: keep the better title and any snippet
             if known[0] >= score:
                 score, posting, spare = *known, posting
@@ -76,11 +83,16 @@ def fetch(source: Source, ctx: FetchContext) -> list[Posting]:
 
     if malformed and not best:
         raise FetchError(f"none of the {malformed} selected link(s) has a usable title and URL on {response.url}")
-    postings = [posting for _, posting in best.values()]
+    postings = [posting for _, posting in best.values()] + others
     if prefix := str(options.get("title_prefix") or "").strip():
         for posting in postings:
             posting.title = f"{prefix} {posting.title}"
     return postings
+
+
+def _different(a: str, b: str) -> bool:
+    a, b = normalise_title(a), normalise_title(b)
+    return a not in b and b not in a
 
 
 def _select_links(roots: list[Tag], base: str, page_url: str, options: dict) -> tuple[list[tuple[Tag, str]], int]:

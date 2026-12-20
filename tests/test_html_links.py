@@ -148,3 +148,25 @@ def test_malformed_links_are_skipped_unless_all_are(run):
     assert titles(run(bad + '<a class="j" href="/d">D</a>', link_selector=".j")) == ["D"]
     with pytest.raises(FetchError, match="none of the 3"):
         run(bad, link_selector=".j")
+
+
+@pytest.mark.parametrize("body", [
+    "<title>Just a moment...</title><p>Checking your browser</p>",
+    "<h1>Scheduled maintenance</h1><p>Please verify you are human</p>",
+    "<h1>Sign in</h1><input type='password'>",
+    "<main></main>",
+])
+def test_pages_that_are_not_the_page_are_errors(run, body):
+    with pytest.raises(FetchError):
+        run(body)
+
+
+def test_a_real_page_may_have_a_login_box_and_mention_maintenance(run):
+    body = "<input type='password'>" + "<p>Vacancies at the site maintenance department.</p>" * 40
+    assert run(body) == []
+
+
+def test_page_text_proves_the_page(run):
+    assert run("<h1>Nedbank  Jobs</h1>", page_text="nedbank jobs") == []
+    with pytest.raises(FetchError, match="page_text"):
+        run("<h1>Something else</h1>", page_text="nedbank jobs")
