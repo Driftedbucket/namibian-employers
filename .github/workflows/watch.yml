@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: dry-run prints what would be sent; seed records everything without sending
+        description: dry-run prints the result; seed records everything without reporting
         type: choice
         options: [normal, dry-run, seed]
         default: normal
@@ -40,7 +40,7 @@ jobs:
       - name: Check the sources
         env:
           MODE: ${{ inputs.mode }}
-          NOTIFY_MODE: ${{ secrets.NOTIFY_MODE || 'smtp' }}
+          NOTIFY_MODE: ${{ secrets.NOTIFY_MODE || 'pdf' }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
@@ -51,6 +51,17 @@ jobs:
             seed) python watch.py --seed ;;
             *) python watch.py ;;
           esac
+
+      # This repository is public, so anyone signed in to GitHub can download the report. It holds
+      # public adverts only: profile.yaml and the CVs are not in the repository, so nothing is judged.
+      - name: Keep the PDF report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: opportunities
+          path: reports/*.pdf
+          if-no-files-found: ignore
+          retention-days: 14
 
       # Also after a failed run: it records which sources failed.
       - name: Save seen.json if it changed
