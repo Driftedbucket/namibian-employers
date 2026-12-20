@@ -13,6 +13,7 @@ from urllib.robotparser import RobotFileParser
 
 import certifi
 import requests
+import urllib3
 
 log = logging.getLogger("watcher.http")
 
@@ -139,7 +140,7 @@ class HttpClient:
                 if r.status_code >= 400:
                     raise FetchError(f"HTTP {r.status_code} from {url}")
                 body = bytearray()
-                for chunk in r.iter_content(16_384):
+                while chunk := r.raw.read1(65_536, decode_content=True):  # returns what has arrived
                     body += chunk
                     if len(body) > cap:
                         raise TooLarge(f"more than {cap} bytes at {url}")
@@ -151,8 +152,7 @@ class HttpClient:
                                 r.encoding if declared else None)
         except requests.exceptions.SSLError as exc:
             raise FetchError(f"TLS certificate problem at {url}") from exc
-        except (requests.ConnectionError, requests.Timeout,
-                requests.exceptions.ChunkedEncodingError) as exc:
+        except (requests.ConnectionError, requests.Timeout, urllib3.exceptions.HTTPError) as exc:
             raise _Transient(f"{type(exc).__name__} at {url}") from exc
         except requests.RequestException as exc:
             raise FetchError(f"{type(exc).__name__} at {url}") from exc
@@ -180,5 +180,8 @@ class HttpClient:
         if "html" in r.headers.get("Content-Type", "").lower():
             return None
         parser = RobotFileParser()
-        parser.parse(r.text.splitlines())
+        try:
+            parser.parse(r.text.splitlines())
+        except ValueError:  # a malformed rule
+            return None
         return parser
