@@ -206,7 +206,7 @@ def pdf_world(world, monkeypatch, reader):
 
 
 def test_pdf_text_decides_relevance(world, monkeypatch):
-    texts = {"https://x.test/1.pdf": "Intern, software", "https://x.test/2.pdf": "Crane operator"}
+    texts = {"https://x.test/1.pdf": "Intern, software " * 9, "https://x.test/2.pdf": "Crane operator " * 9}
     pdf_world(world, monkeypatch, lambda url, ctx: texts[url])
     world.sites["a"] = [("Vacancy 1", "https://x.test/1.pdf"), ("Vacancy 2", "https://x.test/2.pdf")]
     world.run()
@@ -214,7 +214,7 @@ def test_pdf_text_decides_relevance(world, monkeypatch):
     assert world.sent == ["Vacancy 1"]
 
 
-@pytest.mark.parametrize("reader", [lambda url, ctx: "  ", lambda url, ctx: (_ for _ in ()).throw(TooLarge("big"))])
+@pytest.mark.parametrize("reader", [lambda url, ctx: " 3 ", lambda url, ctx: (_ for _ in ()).throw(TooLarge("big"))])
 def test_unreadable_pdf_is_sent_with_a_note(world, monkeypatch, reader):
     pdf_world(world, monkeypatch, reader)
     world.sites["a"] = [("Vacancy 1", "https://x.test/1.pdf"), ("Tender 5", "https://x.test/t.pdf")]
@@ -238,7 +238,7 @@ def test_pdf_download_error_is_retried_then_sent(world, monkeypatch):
 
 def test_pdfs_over_the_cap_wait_for_the_next_run(world, monkeypatch):
     world.cfg["limits"]["max_pdfs_per_source"] = 2
-    pdf_world(world, monkeypatch, lambda url, ctx: "software intern")
+    pdf_world(world, monkeypatch, lambda url, ctx: "software intern " * 9)
     world.sites["a"] = [(f"Vacancy {i}", f"https://x.test/{i}.pdf") for i in range(3)]
     world.run()
     assert len(world.sent) == 2

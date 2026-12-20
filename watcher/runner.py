@@ -23,6 +23,7 @@ NAMIBIA = timezone(timedelta(hours=2))
 PDF_DEADLINE = 60   # seconds for one PDF
 PDF_BUDGET = 180    # seconds for all PDFs of one source
 PDF_ATTEMPTS = 3
+MIN_PDF_TEXT = 100  # characters; scans often contain a few stray ones
 T = TypeVar("T")
 
 
@@ -112,7 +113,7 @@ class Runner:
     def _run_source(self, source: Source) -> Outcome:
         ctx = FetchContext(
             http=self.http_factory(self.limits, robots=source.options.get("robots", True) is not False,
-                                   verify_tls=source.options.get("verify_tls", True) is not False),
+                                   extra_ca=source.options.get("extra_ca")),
             limits=self.limits,
         )
         fetch = get_fetcher(source.type)
@@ -190,7 +191,9 @@ class Runner:
         except Exception as exc:  # noqa: BLE001
             log.info("PDF unreadable: %s (%s: %s)", p.url, type(exc).__name__, exc)
             return "The PDF could not be read.", True
-        return ("", False) if p.pdf_text.strip() else ("The PDF has no readable text (probably a scan).", False)
+        if len(p.pdf_text.strip()) < MIN_PDF_TEXT:
+            return "The PDF has little or no readable text (probably a scan).", False
+        return "", False
 
     def _page_change(self, source: Source, postings: list[Posting], outcome: Outcome) -> None:
         """Report new text on the page, unless it only repeats a listed posting."""
