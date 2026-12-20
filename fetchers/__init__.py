@@ -9,6 +9,8 @@ Rules:
 * Raise FetchError (or let any exception escape) when the source cannot be read
   or does not look as expected. Never return [] to hide a problem.
 * Use only ctx.http for network access.
+* Append to ctx.warnings if the source was only partly read; the weekly
+  heartbeat shows it.
 * Optionally set ctx.page_lines to the visible text lines of the page; the
   runner then detects and reports text changes between runs.
 """
@@ -29,6 +31,8 @@ class FetchContext:
     http: HttpClient
     limits: dict[str, Any]
     page_lines: list[str] | None = None
+    warnings: list[str] = field(default_factory=list)
+    pdf_incomplete: bool = False  # set by pdf.read_pdf if it could not read every page
     log: logging.Logger = field(default_factory=lambda: logging.getLogger("watcher.fetch"))
 
 

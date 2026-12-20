@@ -48,7 +48,7 @@ def test_ssc_cards_without_links(run):
         "Regional Compliance Officer Eenhana (Paterson Job Grade C5)",
         "Regional Compliance Officer Luderitz (Paterson Job Grade C5)",
     ]
-    assert {p.url for p in found} == {"https://ssc.test/Vacancy"}
+    assert all(p.url.startswith("https://ssc.test/Vacancy?ref=") for p in found)
     assert len({p.key for p in found}) == 2
     assert found[0].snippet.startswith("Job Reference #: SSC-77")
     assert len(run.calls) == 2  # stops at the empty page
@@ -123,7 +123,8 @@ def test_no_items_must_be_proven(run):
     with pytest.raises(FetchError, match="item_selector"):
         run(html, **CARDS, empty_text="nothing open")
     assert run(html, **CARDS, empty_text="No vacancies") == []
-    assert run(html, **CARDS, allow_empty=True) == []
+    with pytest.raises(FetchError, match="item_selector"):
+        run(html, **CARDS, allow_empty=True)  # only for a response without any content
 
 
 def test_empty_body_needs_allow_empty(run):
@@ -144,3 +145,19 @@ def test_relative_links_follow_base_href(make_source, make_ctx):
     source = make_source(type="aggregator", url="https://x.test/careers/28/", item_selector=".i")
     posting, = aggregator.fetch(source, make_ctx({source.url: page}))
     assert posting.url == "https://x.test/careers/4/"
+
+
+def test_card_without_a_link_next_to_normal_cards_is_kept(run):
+    found = run(card(1) + '<div class="card"><h3>ICT Intern</h3><p>Email your CV</p></div>', **CARDS)
+    assert len(found) == 2
+    assert found[1].url.startswith("https://example.test/jobs?ref=")
+
+
+def test_redesign_without_any_links_is_an_error(run):
+    with pytest.raises(FetchError, match="title and a link"):
+        run('<div class="card"><h3>ICT Intern</h3></div>', **CARDS)
+
+
+def test_link_pattern_also_accepts_the_location_text(run):
+    cards = card(1).replace("Windhoek", "Swakopmund") + card(2)
+    assert [p.title for p in run(cards, **CARDS, title_selector="a", link_pattern="swakopmund")] == ["Job 1"]
