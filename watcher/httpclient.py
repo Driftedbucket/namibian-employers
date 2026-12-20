@@ -3,12 +3,15 @@ from __future__ import annotations
 
 import json
 import logging
+import ssl
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
+import certifi
 import requests
 
 log = logging.getLogger("watcher.http")
@@ -16,6 +19,28 @@ log = logging.getLogger("watcher.http")
 USER_AGENT = "namibia-job-watcher/1.0 (personal job-alert bot; a few requests every 6 hours)"
 MAX_RETRY_WAIT = 30
 TRANSIENT_STATUS = {408, 425, 429, 500, 502, 503, 504}
+
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class _ExtraCaAdapter(requests.adapters.HTTPAdapter):
+    """Normal certificate checks, plus one intermediate certificate that a
+    misconfigured server fails to send. Verification is never turned off."""
+
+    def __init__(self, certificate: Path):
+        self._context = ssl.create_default_context(cafile=certifi.where())
+        try:
+            self._context.load_verify_locations(certificate)
+        except OSError as exc:
+            raise FetchError(f"cannot load certificate {certificate.name}") from exc
+        super().__init__()
+
+    def init_poolmanager(self, *args: Any, **kwargs: Any) -> None:
+        super().init_poolmanager(*args, ssl_context=self._context, **kwargs)
+
+    def cert_verify(self, conn: Any, url: str, verify: Any, cert: Any) -> None:
+        conn.cert_reqs = "CERT_REQUIRED"  # the context above already holds the CAs
 
 
 class FetchError(Exception):
@@ -62,12 +87,13 @@ class Response:
 class HttpClient:
     """One instance per source. Never raises anything but FetchError."""
 
-    def __init__(self, limits: dict[str, Any], *, robots: bool = True, verify_tls: bool = True):
+    def __init__(self, limits: dict[str, Any], *, robots: bool = True, extra_ca: str | None = None):
         self.limits = limits
         self.robots = robots
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "en"})
-        self.session.verify = verify_tls
+        if extra_ca:
+            self.session.mount("https://", _ExtraCaAdapter(ROOT / extra_ca))
         self._robots_cache: dict[str, RobotFileParser | None] = {}
         self._made_request = False
 
