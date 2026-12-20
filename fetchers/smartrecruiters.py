@@ -19,6 +19,7 @@ def fetch(source: Source, ctx: FetchContext) -> list[Posting]:
     company = source.options["company"]
     country = source.options["country"].lower()
     postings: list[Posting] = []
+    listed = skipped = 0
     for page in range(MAX_PAGES):
         data = ctx.http.get(
             API.format(company=company),
@@ -27,25 +28,35 @@ def fetch(source: Source, ctx: FetchContext) -> list[Posting]:
         if not isinstance(data, dict) or not isinstance(data.get("content"), list):
             raise FetchError("unexpected SmartRecruiters response shape")
         for job in data["content"]:
-            location = job.get("location") or {}
+            listed += 1
+            if not isinstance(job, dict) or not job.get("id") or not str(job.get("name") or "").strip():
+                skipped += 1
+                continue
+            location = _dict(job.get("location"))
             # Do not rely on the server-side filter alone.
-            if (location.get("country") or "").lower() != country:
+            if str(location.get("country") or "").lower() != country:
                 continue
             labels = [
                 location.get("city"),
-                (job.get("department") or {}).get("label"),
-                (job.get("function") or {}).get("label"),
-                (job.get("experienceLevel") or {}).get("label"),
-                (job.get("typeOfEmployment") or {}).get("label"),
+                _dict(job.get("department")).get("label"),
+                _dict(job.get("function")).get("label"),
+                _dict(job.get("experienceLevel")).get("label"),
+                _dict(job.get("typeOfEmployment")).get("label"),
             ]
             postings.append(
                 Posting(
                     source_id=source.id,
-                    title=job["name"].strip(),
+                    title=" ".join(str(job["name"]).split()),
                     url=f"https://jobs.smartrecruiters.com/{company}/{job['id']}",
-                    snippet=" | ".join(label for label in labels if label),
+                    snippet=" | ".join(str(label) for label in labels if label),
                 )
             )
         if (page + 1) * PAGE_SIZE >= int(data.get("totalFound") or 0):
             break
+    if skipped and skipped == listed:
+        raise FetchError("no SmartRecruiters job has a name and an id")
     return postings
+
+
+def _dict(value: object) -> dict:
+    return value if isinstance(value, dict) else {}
