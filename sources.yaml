@@ -16,7 +16,7 @@ sources:
     title_selector: h5.card-title
     link_selector: a.card-link
     snippet_selector: .card-body
-    allow_empty: true
+    empty_text: E-Recruitment Portal
 
   - id: bon-gap
     name: Bank of Namibia (Graduate Accelerated Programme)
@@ -76,6 +76,7 @@ sources:
     financial: true
     fit: high
     link_selector: span.jobTitle.hidden-phone a.jobTitle-link
+    page_text: Nedbank Jobs
     hash_text: false
 
   - id: capricorn
@@ -102,7 +103,7 @@ sources:
     title_selector: a[data-at="job-item-title"]
     link_selector: a[data-at="job-item-title"]
     snippet_selector: '[data-at="job-item-company-name"], [data-at="job-item-location"], [data-at="jobcard-content"]'
-    allow_empty: true
+    empty_text: Jobs at Capricorn
 
   - id: sanlam-allianz
     name: SanlamAllianz Namibia
@@ -115,7 +116,7 @@ sources:
     title_selector: td:first-child
     link_selector: a
     snippet_selector: td:last-child
-    allow_empty: true
+    empty_text: Career Opportunities
 
   - id: sanlam-allianz-bursary
     name: SanlamAllianz Namibia (bursary)
@@ -354,6 +355,7 @@ sources:
     fit: medium
     link_selector: h3.package-title a
     title_prefix: 'Scholarship:'
+    page_text: Financial Assistance Fund
     hash_text: false
 
   - id: nsfaf-vacancies
@@ -374,7 +376,7 @@ sources:
     item_selector: section#services .card
     title_selector: h5
     link_selector: a.tp-btn
-    allow_empty: true
+    empty_text: Municipality of Swakopmund|Swakopmund Municipality
 
   - id: swakopmund-portal
     name: Municipality of Swakopmund (e-recruitment)
@@ -395,7 +397,7 @@ sources:
     title_selector: td:nth-of-type(2)
     link_selector: a.dll-download-button
     snippet_selector: td:nth-of-type(3)
-    allow_empty: true
+    empty_text: Ongwediva Town Council
 
   - id: mict
     name: Ministry of ICT
@@ -531,7 +533,11 @@ sources:
     title_selector: a[data-at="job-item-title"]
     link_selector: a[data-at="job-item-title"]
     snippet_selector: '[data-at="job-item-company-name"], [data-at="job-item-location"], [data-at="jobcard-content"]'
-    link_pattern: Namibia|Windhoek  # the page also lists remote jobs elsewhere
+    link_pattern: >-
+      Namibia|Windhoek|Swakopmund|Walvis|Oshakati|Ongwediva|Ondangwa|Rundu|Otjiwarongo|Tsumeb|Katima|Keetmanshoop|L[uü]deritz
+    page_url: https://www.pnet.co.za/results/in-namibia?page={page}
+    first_page: 1
+    pages: 2
 
   - id: jobportunities
     name: JobPortunities
