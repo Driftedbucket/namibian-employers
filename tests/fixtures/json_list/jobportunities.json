@@ -1,0 +1,32 @@
+{
+  "_comment": "Trimmed from a real response, 2026-12-20: first 2 of 15 jobs, fewer keys",
+  "totalCount": 15,
+  "totalPages": 1,
+  "page": 1,
+  "pageSize": 50,
+  "items": [
+    {
+      "jobId": 2991,
+      "title": "Communication Officer (C3) (EXTERNAL ADVERTISING) Re-Advertisement",
+      "employer": "Arandis Town Council",
+      "town": "Arandis",
+      "categories": [
+        "Administration professionals",
+        "Business and administration professionals"
+      ],
+      "closingDate": "2026-12-21",
+      "applicantCount": 170
+    },
+    {
+      "jobId": 3007,
+      "title": "JUNIOR OCCUPATIONAL HYGIENE OFFICER",
+      "employer": "ROSH PINAH ZINC",
+      "town": "Rosh Pinah",
+      "categories": [
+        "Environmental and occupational health and hygiene professionals"
+      ],
+      "closingDate": "2026-12-21",
+      "applicantCount": 137
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "Trimmed from a real response, 2026-12-20: 2 of 24 items, only non-personal keys, employer names replaced",
+  "openAvailableInternship": [
+    {
+      "id": 1162,
+      "internship_name": "Information Communication Technology",
+      "company_name": "Example Employer A",
+      "town_city": "Windhoek",
+      "closing_date": "2027-01-08"
+    },
+    {
+      "id": 1119,
+      "internship_name": "Geoinformation Technology",
+      "company_name": "Example Employer B",
+      "town_city": "Windhoek",
+      "closing_date": "2026-12-31"
+    }
+  ]
+}

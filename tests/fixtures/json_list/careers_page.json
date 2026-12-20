@@ -1,0 +1,17 @@
+{
+  "_comment": "Trimmed from a real response, 2026-12-20: one job, description cut after its first paragraph",
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 3149224,
+      "hash": "RY64594R",
+      "position_name": "Senior ICT Infrastructure Engineer",
+      "description": "<h2><strong>Senior ICT Infrastructure Engineer</strong></h2>\n<p><span>The successful candidate will serve as the technical authority for enterprise networking, data centre solutions, server systems, cloud connectivity, cybersecurity architecture and advanced surveillance systems. </span></p>",
+      "country": "Namibia",
+      "city": "Windhoek",
+      "location_display": "Windhoek, Namibia"
+    }
+  ]
+}
