@@ -1,4 +1,474 @@
+# One entry per watched page. README.md explains how to add one.
+# financial: true puts an employer at the top of the email. fit: high | medium | low.
+# The options below `type` are documented at the top of fetchers/<type>.py.
+# Every enabled source was checked live on 2026-12-20; details are in recon/.
+
 sources:
+  # -- Banks, insurers, regulators ------------------------------------------
+  - id: bank-of-namibia
+    name: Bank of Namibia
+    url: https://services.bon.com.na/recruitment/
+    type: aggregator
+    sector: Central bank
+    financial: true
+    fit: high
+    item_selector: .customCard-design
+    title_selector: h5.card-title
+    link_selector: a.card-link
+    snippet_selector: .card-body
+    allow_empty: true
+
+  - id: bon-gap
+    name: Bank of Namibia (Graduate Accelerated Programme)
+    url: https://www.bon.com.na/Knowledgehub/Graduate-Accelerated-Program-(GAP)-Applications.aspx
+    type: html_links
+    sector: Central bank
+    financial: true
+    fit: high
+    content_selector: '#mainContentWrapper'
+
+  - id: bon-bursary-undergraduate
+    name: Bank of Namibia (undergraduate bursary)
+    url: https://services.bon.com.na/undergraduate-bursaries/
+    type: json_text
+    sector: Central bank
+    financial: true
+    fit: medium
+    api_url: https://services.bon.com.na/undergraduate-bursaries/assets/home-page-content.json
+
+  - id: bon-bursary-postgraduate
+    name: Bank of Namibia (postgraduate bursary)
+    url: https://services.bon.com.na/postgraduate-external/
+    type: json_text
+    sector: Central bank
+    financial: true
+    fit: high
+    api_url: https://services.bon.com.na/postgraduate-external/assets/home-page-content.json
+
+  - id: standard-bank
+    name: Standard Bank Namibia
+    url: https://jobs.smartrecruiters.com/StandardBankGroup
+    type: smartrecruiters
+    sector: Banking
+    financial: true
+    fit: high
+    company: StandardBankGroup
+    country: na
+    robots: false  # documented public API; its robots.txt only admits LinkedIn's bot
+
+  - id: fnb-namibia
+    name: FNB Namibia (FirstRand)
+    url: https://firstrand.wd3.myworkdayjobs.com/FRB
+    type: workday
+    sector: Banking
+    financial: true
+    fit: high
+    host: firstrand.wd3.myworkdayjobs.com
+    tenant: firstrand
+    site: FRB
+    facets: {locationCountry: [db69d446446c11de98360015c5e6daf6]}  # Namibia
+
+  - id: nedbank
+    name: Nedbank Namibia
+    url: https://jobs.nedbank.co.za/search/?q=&locationsearch=Namibia
+    type: html_links
+    sector: Banking
+    financial: true
+    fit: high
+    link_selector: span.jobTitle.hidden-phone a.jobTitle-link
+    hash_text: false
+
+  - id: capricorn
+    name: Bank Windhoek / Capricorn Group
+    url: https://careers.capricorn.com.na/
+    type: aggregator
+    sector: Banking
+    financial: true
+    fit: high
+    page_url: https://careers.capricorn.com.na/?controller=Listings&method=get&entity=listings&wrap=false&batch=1&batchsize=100
+    item_selector: .view-data-row
+    title_selector: h5.mb-1 a
+    link_selector: h5.mb-1 a
+    snippet_selector: p
+
+  - id: pnet-capricorn
+    name: Capricorn Group (on PNet)
+    url: https://www.pnet.co.za/cmp/en/Capricorn-6022/jobs
+    type: aggregator
+    sector: Banking
+    financial: true
+    fit: high
+    item_selector: article[data-at="job-item"]
+    title_selector: a[data-at="job-item-title"]
+    link_selector: a[data-at="job-item-title"]
+    snippet_selector: '[data-at="job-item-company-name"], [data-at="job-item-location"], [data-at="jobcard-content"]'
+    allow_empty: true
+
+  - id: sanlam-allianz
+    name: SanlamAllianz Namibia
+    url: https://sanlamallianz.com.na/careeropportunities
+    type: aggregator
+    sector: Insurance
+    financial: true
+    fit: medium
+    item_selector: .sanlam-content table tr:has(a[href*="careers.sanlamcloud.co.za"])
+    title_selector: td:first-child
+    link_selector: a
+    snippet_selector: td:last-child
+    allow_empty: true
+
+  - id: sanlam-allianz-bursary
+    name: SanlamAllianz Namibia (bursary)
+    url: https://sanlamallianz.com.na/bursary
+    type: html_links
+    sector: Insurance
+    financial: true
+    fit: medium
+    content_selector: .bursary-page
+
+  - id: old-mutual-bursaries
+    name: Old Mutual Namibia (bursaries)
+    url: https://www.oldmutual.com.na/careers/bursaries
+    type: html_links
+    sector: Insurance
+    financial: true
+    fit: medium
+
+  - id: namfisa
+    name: NAMFISA
+    url: https://namfisajobs.mcidirecthire.com/Vacancy
+    type: aggregator
+    sector: Financial regulator
+    financial: true
+    fit: medium
+    # Same platform as ssc-jobs. The list was empty when checked, so the selectors are
+    # those confirmed on ssc-jobs.
+    page_url: https://namfisajobs.mcidirecthire.com/Vacancy/Vacancies?PageNumber={page}&GroupID=0
+    first_page: 1
+    pages: 5
+    item_selector: .job-card
+    title_selector: strong.job-title
+    snippet_selector: p.job-details
+    item_url: https://namfisajobs.mcidirecthire.com/Vacancy
+    allow_empty: true
+
+  - id: old-mutual-vacancies
+    name: Old Mutual Namibia (vacancies)
+    url: https://www.oldmutual.com.na/careers/
+    type: html_links
+    enabled: false
+    sector: Insurance
+    financial: true
+    fit: medium
+    note: The vacancy list is on a Workday site that answers with a bot challenge.
+
+  - id: development-bank
+    name: Development Bank of Namibia
+    url: https://dbn.erecruit.co/candidateapp/
+    type: html_links
+    enabled: false
+    sector: Development finance
+    financial: true
+    fit: high
+    note: robots.txt of erecruit.co disallows all bots. Graduates are at dbn.graduate.erecruit.co/candidateapp/.
+
+  - id: momentum-metropolitan
+    name: Momentum Metropolitan Namibia
+    url: https://www.momentum.com.na/
+    type: html_links
+    enabled: false
+    sector: Insurance
+    financial: true
+    fit: medium
+    note: Vacancies are on erecruit.co, whose robots.txt disallows all bots.
+
+  - id: allan-gray
+    name: Allan Gray Namibia
+    url: https://www.allangray.com.na/
+    type: html_links
+    enabled: false
+    sector: Asset management
+    financial: true
+    fit: medium
+    note: The site answers bots with a challenge page.
+
+  - id: pwc
+    name: PwC Namibia
+    url: https://www.pwc.com/na/careers
+    type: html_links
+    enabled: false
+    sector: Professional services
+    financial: true
+    fit: medium
+    note: The site answers bots with HTTP 403.
+
+  # -- Telecom and IT --------------------------------------------------------
+  - id: mtc-bursary
+    name: MTC (bursary)
+    url: https://pravaone.io/mtc-bursary/
+    type: html_links
+    sector: Telecom
+    fit: high
+    content_selector: main
+    link_pattern: /applicant/bursaries/
+    title_prefix: 'MTC Bursary:'
+
+  - id: mtc-bursary-page
+    name: MTC (bursary page on mtc.com.na)
+    url: https://www.mtc.com.na/corporate/bursaries
+    type: html_links
+    sector: Telecom
+    fit: high
+    content_selector: section
+    link_pattern: /uploads/downloads/bursary/
+    title_prefix: 'MTC Bursary:'
+    extra_ca: certs/thawte-tls-rsa-ca-g1.pem
+
+  - id: national-internship-programme
+    name: National Internship Programme (MTC)
+    url: https://nationalinternship.mtc.com.na/internships
+    type: json_list
+    sector: Telecom
+    fit: high
+    api_url: https://apinationalinternship.mtc.com.na/availableInternships/getAllOpenAvailableInternships
+    list_path: openAvailableInternship
+    title_key: internship_name  # usually just a field of study, so only tech fields match
+    link_template: https://nationalinternship.mtc.com.na/internships?id={id}
+    snippet_keys: [company_name, town_city, closing_date]
+    extra_ca: certs/thawte-tls-rsa-ca-g1.pem  # the server forgets to send this certificate
+
+  - id: telecom-namibia
+    name: Telecom Namibia (recruitment portal)
+    url: https://training.telecom.na/recruitment/
+    type: html_links
+    sector: Telecom
+    fit: high
+    content_selector: '#vacancies'
+    link_selector: '#vacancies a[href]'
+    empty_notice: No vacancies available
+
+  - id: telecom-namibia-adverts
+    name: Telecom Namibia (PDF adverts)
+    url: https://telecom.na/vacancies
+    type: html_links
+    sector: Telecom
+    fit: high
+    content_selector: '[itemprop=articleBody]'
+    link_pattern: /images/company/vacancies/
+
+  - id: paratus
+    name: Paratus Namibia
+    url: https://jobs-na.paratus.africa/jobs
+    type: html_links
+    sector: Telecom / ICT
+    fit: medium
+    content_selector: '#jobs_grid'
+    link_selector: '#jobs_grid a[href]'
+
+  - id: altus-ict
+    name: Altus ICT / Loop Technologies
+    url: https://www.careers-page.com/altusict
+    type: json_list
+    sector: Software / IT services
+    fit: high
+    api_url: https://www.careers-page.com/api/v1.0/c/altusict/jobs/?page_size=50&page=1
+    list_path: results
+    title_key: position_name
+    link_template: https://www.careers-page.com/altusict/job/{hash}
+    snippet_keys: [location_display, description]
+    next_key: next
+
+  - id: wce
+    name: WCE (Windhoek Consulting Engineers)
+    url: https://www.careers-page.com/wce-com
+    type: json_list
+    sector: Engineering / energy
+    fit: medium
+    api_url: https://www.careers-page.com/api/v1.0/c/wce-com/jobs/?page_size=50&page=1
+    list_path: results
+    title_key: position_name
+    link_template: https://www.careers-page.com/wce-com/job/{hash}
+    snippet_keys: [location_display, description]
+    next_key: next
+
+  # -- Government and funders ------------------------------------------------
+  - id: ssc-jobs
+    name: Social Security Commission (jobs)
+    url: https://sscjobs.mcidirecthire.com/Vacancy
+    type: aggregator
+    sector: Government
+    fit: medium
+    page_url: https://sscjobs.mcidirecthire.com/Vacancy/Vacancies?PageNumber={page}&GroupID=0
+    first_page: 1
+    pages: 5
+    item_selector: .job-card
+    title_selector: strong.job-title
+    snippet_selector: p.job-details
+    item_url: https://sscjobs.mcidirecthire.com/Vacancy
+    allow_empty: true
+
+  - id: ssc-development-fund
+    name: SSC Development Fund (bursaries)
+    url: https://www.ssc.org.na/df/bursaries
+    type: html_links
+    sector: Government / funding
+    fit: high
+    content_selector: main
+    link_selector: a[href*="/downloads/documents/df/"]
+    title_prefix: 'Bursary:'
+
+  - id: namra
+    name: NamRA
+    url: https://namra.mcidirecthire.com/External/CurrentOpportunities
+    type: html_links
+    sector: Government agency
+    fit: medium
+    content_selector: body
+    link_selector: '#JobSearchResultsContainer a[href]'  # unverified: absent while there are no jobs
+    empty_notice: There are currently no jobs available
+
+  - id: parliament
+    name: Parliament
+    url: https://www.parliament.na/vacancies/
+    type: html_links
+    sector: Government
+    fit: low
+    content_selector: '#content'
+    link_selector: '#content a[href]'
+    empty_notice: No Vacancies available
+
+  - id: parliament-adverts
+    name: Parliament (PDF adverts)
+    url: https://www.parliament.na/job-openings/
+    type: html_links
+    sector: Government
+    fit: low
+    content_selector: '#content'
+    link_selector: '#content a[href$=".pdf"]'
+
+  - id: nsfaf-scholarships
+    name: NSFAF (scholarships)
+    url: https://www.nsfaf.na/scholarships/
+    type: html_links
+    sector: Government / funding
+    fit: medium
+    link_selector: h3.package-title a
+    title_prefix: 'Scholarship:'
+    hash_text: false
+
+  - id: nsfaf-vacancies
+    name: NSFAF (vacancies)
+    url: https://www.nsfaf.na/vacancies/
+    type: html_links
+    sector: Government / funding
+    fit: medium
+    content_selector: '#primary'
+    link_selector: '#primary a[href]'
+
+  - id: swakopmund
+    name: Municipality of Swakopmund
+    url: https://swakopmun.com/index/vacancy
+    type: aggregator
+    sector: Local government
+    fit: medium
+    item_selector: section#services .card
+    title_selector: h5
+    link_selector: a.tp-btn
+    allow_empty: true
+
+  - id: swakopmund-portal
+    name: Municipality of Swakopmund (e-recruitment)
+    url: https://careers.swakopmun.com/
+    type: html_links
+    sector: Local government
+    fit: medium
+    content_selector: '#jobList'
+    link_selector: '#jobList a[href]'
+
+  - id: ongwediva
+    name: Ongwediva Town Council
+    url: https://ongwediva.com.na/vacancies/
+    type: aggregator
+    sector: Local government
+    fit: medium
+    item_selector: table.document-library-table tbody tr
+    title_selector: td:nth-of-type(2)
+    link_selector: a.dll-download-button
+    snippet_selector: td:nth-of-type(3)
+    allow_empty: true
+
+  - id: mict
+    name: Ministry of ICT
+    url: https://mict.gov.na/vacancies
+    type: html_links
+    enabled: false
+    sector: Government
+    fit: high
+    note: A web firewall blocks bots (HTTP 468), as on other central government sites.
+
+  # -- Energy, transport, mining ---------------------------------------------
+  - id: nampower-bursaries
+    name: NamPower (bursaries)
+    url: https://recruitment.nampower.com.na/go/Bursary/9848357/
+    type: html_links
+    sector: Energy / utilities
+    fit: medium
+    content_selector: '#content'
+    link_pattern: /job/
+
+  - id: nampower-jobs
+    name: NamPower (jobs)
+    url: https://recruitment.nampower.com.na/go/All-Nampower-Open-jobs/9842057/
+    type: html_links
+    sector: Energy / utilities
+    fit: medium
+    content_selector: '#content'
+    link_pattern: /job/
+
+  - id: namport
+    name: Namport
+    url: https://www.namport.com.na/careers/28/
+    type: html_links
+    sector: Transport / logistics
+    fit: medium
+    content_selector: '#content_div'
+    link_pattern: /careers/\d+/
+    hash_text: false  # shows a "days left" counter
+
+  - id: transnamib
+    name: TransNamib
+    url: https://www.transnamib.com.na/career/
+    type: html_links
+    sector: Transport / logistics
+    fit: medium
+    content_selector: .entry-content
+    link_pattern: /wp-content/uploads/.*\.pdf$
+
+  - id: namcor
+    name: NAMCOR
+    url: https://namcor.mcidirecthire.com/external/currentopportunities
+    type: html_links
+    sector: Energy / oil
+    fit: medium
+    exclude_pattern: SubmitCV|/SelfService/
+    empty_notice: no jobs available
+
+  - id: namcor-graduate-programme
+    name: NAMCOR (graduate programme)
+    url: https://www.namcor.com.na/ngdp/
+    type: html_links
+    sector: Energy / oil
+    fit: medium
+    content_selector: .fw-page-builder-content
+
+  - id: meatco
+    name: Meatco
+    url: https://www.meatco.com.na/index/vacancies
+    type: html_links
+    sector: Agriculture / agro-processing
+    fit: high
+    content_selector: section.about-style1-area
+
   - id: debeers-smartrecruiters
     name: Debmarine Namibia / Namdeb (De Beers)
     url: https://jobs.smartrecruiters.com/AngloAmericanDeBeersGroup
@@ -8,3 +478,101 @@ sources:
     company: AngloAmericanDeBeersGroup
     country: na
     robots: false  # documented public API; its robots.txt only admits LinkedIn's bot
+
+  - id: debmarine-vacancies
+    name: Debmarine Namibia (vacancies)
+    url: https://debmarine.com/opportunities/vacancies
+    type: html_links
+    sector: Mining
+    fit: high
+    content_selector: section.body
+
+  - id: debmarine-bursaries
+    name: Debmarine Namibia (bursaries)
+    url: https://debmarine.com/opportunities/bursaries
+    type: html_links
+    sector: Mining
+    fit: high
+    content_selector: section.body
+
+  - id: namdeb-vacancies
+    name: Namdeb (vacancies)
+    url: https://namdeb.com/opportunities/vacancies/
+    type: html_links
+    sector: Mining
+    fit: high
+    content_selector: .wpb-content-wrapper
+
+  - id: namdeb-bursaries
+    name: Namdeb (tertiary bursaries)
+    url: https://namdeb.com/opportunities/tertiary/
+    type: html_links
+    sector: Mining
+    fit: high
+    content_selector: .wpb-content-wrapper
+
+  - id: rossing
+    name: Rossing Uranium
+    url: https://www.rossing.com/our-people/careers/
+    type: html_links
+    sector: Mining
+    fit: low
+    content_selector: '#careers'
+    link_selector: a[href*="jobreqcareer"]
+
+  # -- Aggregators -----------------------------------------------------------
+  - id: pnet-namibia
+    name: PNet (all of Namibia)
+    url: https://www.pnet.co.za/results/in-namibia
+    type: aggregator
+    sector: Aggregator
+    fit: high
+    item_selector: article[data-at="job-item"]
+    title_selector: a[data-at="job-item-title"]
+    link_selector: a[data-at="job-item-title"]
+    snippet_selector: '[data-at="job-item-company-name"], [data-at="job-item-location"], [data-at="jobcard-content"]'
+    link_pattern: Namibia|Windhoek  # the page also lists remote jobs elsewhere
+
+  - id: jobportunities
+    name: JobPortunities
+    url: https://jobportunities.net/Pages/Search-Jobs/
+    type: json_list
+    sector: Aggregator
+    fit: medium
+    api_url: https://jobportunities.net/api/jobs?country=Namibia&page=1&pageSize=50
+    list_path: items
+    title_key: title
+    link_template: https://jobportunities.net/Pages/Search-Jobs/Details/?jobId={jobId}
+    snippet_keys: [employer, town, categories, closingDate]
+
+  - id: nust-ceu
+    name: NUST Cooperative Education Unit
+    url: https://ceu.nust.na/node
+    type: aggregator
+    enabled: false
+    sector: Aggregator
+    fit: high
+    page_url: https://ceu.nust.na/node?page={page}
+    pages: 5
+    item_selector: article  # unverified guess for a Drupal site; confirm when the site is back
+    note: >-
+      Offline on 2026-12-20: the server presents the certificate of another NUST site and serves
+      that site's pages. Do not turn TLS checks off. Test again with --source nust-ceu --dry-run.
+
+  - id: the-namibian
+    name: The Namibian
+    url: https://www.namibian.com.na/vacancies-and-tenders/
+    type: html_links
+    enabled: false
+    sector: Aggregator
+    fit: medium
+    note: robots.txt disallows all bots, and the adverts are scanned images.
+
+  - id: renata
+    name: Renata
+    url: https://hirenata.com
+    type: html_links
+    enabled: false
+    sector: Aggregator
+    fit: medium
+    note: The site was down (HTTP 522) on 2026-12-20.
