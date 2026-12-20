@@ -23,6 +23,12 @@ def parse(response: Response) -> BeautifulSoup:
     return soup
 
 
+def base_url(soup: BeautifulSoup, response: Response) -> str:
+    """What relative links are relative to: <base href> if the page has one."""
+    tag = soup.find("base", href=True)
+    return (absolute(response.url, tag["href"]) if tag else "") or response.url
+
+
 def text_of(tag: Tag | None) -> str:
     return " ".join(tag.get_text(" ").split()) if tag else ""
 
