@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import re
 import sys
 from pathlib import Path
 
@@ -13,6 +14,17 @@ from watcher.runner import Runner
 from watcher.state import State, StateError
 
 ROOT = Path(__file__).resolve().parent
+
+
+def inert(text: str) -> str:
+    """Scraped text must not be read as a command by GitHub Actions (::error::, ##[group])."""
+    text = re.sub(r"(?m)^(\s*):(?=:)", r"\1: ", text)
+    return text.replace("##[", "## [")
+
+
+class InertFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
+        return inert(super().format(record))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -29,8 +41,9 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
-    logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
-                        format="%(levelname)-7s %(message)s")
+    handler = logging.StreamHandler()
+    handler.setFormatter(InertFormatter("%(levelname)-7s %(message)s"))
+    logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, handlers=[handler])
     logging.getLogger("urllib3").setLevel(logging.INFO)
     logging.getLogger("pypdf").setLevel(logging.CRITICAL)
 
@@ -38,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
         cfg = load_config(args.config_file)
         sources = load_sources(args.sources_file)
         state = State.load(args.state_file)
-        notifier = make_notifier(dry_run=args.dry_run)
+        notifier = make_notifier(dry_run=args.dry_run, out=lambda text: print(inert(text)))
     except (ConfigError, StateError, ValueError) as exc:
         logging.error("%s", exc)
         return 2
@@ -52,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         sources = [s for s in sources if s.enabled]
 
     return Runner(sources, cfg, state, notifier, state_path=args.state_file, seed=args.seed,
-                  dry_run=args.dry_run, full_run=not args.source).run()
+                  dry_run=args.dry_run, full_run=not args.source, out=lambda text: print(inert(text))).run()
 
 
 if __name__ == "__main__":
