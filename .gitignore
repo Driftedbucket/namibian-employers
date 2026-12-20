@@ -6,3 +6,9 @@ venv/
 .env
 .env.*
 *.tmp
+
+# Private: never publish (the repository is public)
+*_cv/
+/cv/
+/reports/
+/profile.yaml
