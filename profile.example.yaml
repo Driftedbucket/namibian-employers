@@ -1,0 +1,24 @@
+# Copy this file to profile.yaml and fill it in from your CV.
+# profile.yaml is ignored by git: this repository is public, your details are not.
+
+age: 21
+average: 70               # overall academic average, in percent
+graduation: 2027-04-30    # expected or actual
+experience_years: 0.25    # paid or internship, in your field
+
+# Matched as whole words against each advert (same rules as config.yaml).
+skills:
+  - Java
+  - Python
+  - SQL
+
+# Extra points (+5 each) when one of the words is in the employer, sector or title.
+strengths:
+  - when: [bank, banking, insurance]
+    text: Project work on payments
+
+# The first CV whose words match is suggested. One without "for" fits everything.
+cvs:
+  - file: cv-bank.pdf
+    for: [bank, banking]
+  - file: cv-general.pdf
