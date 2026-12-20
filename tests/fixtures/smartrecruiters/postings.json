@@ -1,0 +1,72 @@
+{
+ "_comment": "Live response of 2026-12-20, trimmed. The Namibian job is synthetic: none was open that day.",
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 2,
+ "content": [
+  {
+   "id": "744000163666749",
+   "name": "Financial Analyst - Business Planning ( 6 month Contract - Maternity Cover)",
+   "refNumber": "REF81380I",
+   "company": {
+    "identifier": "AngloAmericanDeBeersGroup",
+    "name": "Anglo American / De Beers Group"
+   },
+   "releasedDate": "2026-11-25T11:42:22.889Z",
+   "location": {
+    "city": "Johannesburg",
+    "country": "za",
+    "address": "144 Oxford Road, Melrose",
+    "postalCode": "2196",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Johannesburg, , South Africa"
+   },
+   "department": {},
+   "function": {
+    "id": "finance",
+    "label": "Finance"
+   },
+   "typeOfEmployment": {
+    "id": "contract",
+    "label": "Contract"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   }
+  },
+  {
+   "id": "SYNTHETIC-1",
+   "name": "WIL Internship: Software Development (synthetic example)",
+   "refNumber": "REF81380I",
+   "company": {
+    "identifier": "AngloAmericanDeBeersGroup",
+    "name": "Anglo American / De Beers Group"
+   },
+   "releasedDate": "2026-11-25T11:42:22.889Z",
+   "location": {
+    "city": "Windhoek",
+    "country": "na",
+    "address": "144 Oxford Road, Melrose",
+    "postalCode": "2196",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Johannesburg, , South Africa"
+   },
+   "department": {},
+   "function": {
+    "id": "finance",
+    "label": "Finance"
+   },
+   "typeOfEmployment": {
+    "id": "contract",
+    "label": "Contract"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   }
+  }
+ ]
+}
