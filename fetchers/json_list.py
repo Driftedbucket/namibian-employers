@@ -7,6 +7,7 @@ Options in sources.yaml (keys may be dotted, e.g. location.city):
   title_prefix:  text put before every title
   link_template: e.g. "https://example.com/job/{id}", filled from the item (required)
   snippet_keys:  keys whose values form the snippet
+  closing_key:   key of the closing date
   next_key:      key of the next page's URL; followed on the same host only
 
 Only the configured keys reach a Posting: these APIs also return people's
@@ -22,6 +23,7 @@ from bs4 import BeautifulSoup
 
 from fetchers import FetchContext
 from watcher.httpclient import FetchError
+from watcher.details import any_date
 from watcher.models import Posting, Source
 
 MAX_PAGES = 5
@@ -76,7 +78,10 @@ def _posting(item: Any, source: Source) -> Posting | None:
         return None
     link = re.sub(r"{([^{}]+)}", lambda m: quote(fields[m[1]], safe=""), template)
     snippet = " | ".join(filter(None, (_text(_lookup(item, key)) for key in opts.get("snippet_keys") or [])))
-    return Posting(source.id, " ".join(f"{opts.get('title_prefix') or ''}{title}".split()), link, snippet)
+    posting = Posting(source.id, " ".join(f"{opts.get('title_prefix') or ''}{title}".split()), link, snippet)
+    if opts.get("closing_key"):
+        posting.closes = any_date(_text(_lookup(item, opts["closing_key"])))
+    return posting
 
 
 def _lookup(data: Any, path: str | None) -> Any:
