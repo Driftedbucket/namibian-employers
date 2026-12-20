@@ -186,8 +186,10 @@ Sources marked `manual-only` in the table above also need a visit, most of all t
 - Pages that need JavaScript are not supported. No enabled source needs it, so Playwright is not included.
 - If an employer advertises again with the same title and link, it counts as already seen. New text on the page is
   still reported for `html_links` sources.
-- FNB's site (Workday) answers "too many requests" if you run the watcher several times in a row. One run every 6 hours
-  is fine.
+- **Some sites do not answer GitHub's servers**, although they work from a connection in Namibia. In the first test on
+  2026-12-20 these failed: `pnet-capricorn`, `pnet-namibia`, `old-mutual-bursaries`, `national-internship-programme`,
+  `paratus`, `ssc-development-fund`, `parliament`, `parliament-adverts`. If they keep failing they appear under "sources
+  failing". To check them from home, run `python watch.py --dry-run --seed --source <id>`.
 - Some lists stay empty after a redesign instead of failing. The heartbeat lists sources that used to have postings
   and now have none.
 - GitHub may start scheduled runs late or skip one. It also pauses schedules in repositories without activity for
