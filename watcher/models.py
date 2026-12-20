@@ -60,6 +60,10 @@ class Posting:
     # Filled in later by the runner, never part of the identity:
     pdf_text: str = ""
     note: str = ""
+    description: str = ""      # text of the advert itself, for the report
+    full_advert: bool = False  # description was read from the advert, not from the list
+    closes: str = ""           # ISO date
+    posted: str = ""           # ISO date, known for few adverts
     kind: str = "listing"  # or "page-change"
 
     def __post_init__(self) -> None:
