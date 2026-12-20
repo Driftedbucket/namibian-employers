@@ -103,7 +103,8 @@ class HttpClient:
         return self._request("GET", url, params=params, headers=headers, max_bytes=max_bytes)
 
     def post_json(self, url: str, payload: dict, *, headers: dict | None = None) -> Response:
-        return self._request("POST", url, json=payload, headers=headers)
+        # Workday answers HTTP 429 to clients that do not say they accept JSON.
+        return self._request("POST", url, json=payload, headers={"Accept": "application/json", **(headers or {})})
 
     # -- internals ---------------------------------------------------------
     def _request(self, method: str, url: str, *, max_bytes: int | None = None, **kwargs: Any) -> Response:

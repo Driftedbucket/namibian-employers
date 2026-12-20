@@ -15,6 +15,12 @@ def server():
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *a): pass
 
+        def do_POST(self):
+            self.rfile.read(int(self.headers["Content-Length"]))
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(self.headers["Accept"].encode())
+
         def do_GET(self):
             hits.append(self.path)
             status, body = 200, b"ok"
@@ -102,3 +108,7 @@ def test_waits_as_long_as_the_server_asks(server, client):
     started = time.monotonic()
     assert client.get(server[0] + "/limited").text == "ok"
     assert time.monotonic() - started >= 1
+
+
+def test_json_posts_say_that_they_accept_json(server, client):
+    assert client.post_json(server[0] + "/api", {}).text == "application/json"
