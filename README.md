@@ -186,6 +186,23 @@ Sources marked `manual-only` in the table above also need a visit, most of all t
 - Pages that need JavaScript are not supported. No enabled source needs it, so Playwright is not included.
 - If an employer advertises again with the same title and link, it counts as already seen. New text on the page is
   still reported for `html_links` sources.
+- **FNB (Workday) is unreliable.** Its server often answers "too many requests" (HTTP 429), even to a single request.
+  When a run does get through, it picks up everything posted since the last successful one. Look at
+  [the site](https://firstrand.wd3.myworkdayjobs.com/FRB) yourself now and then, above all around the graduate
+  programme (the last one closed on 8 July 2026).
+- **Some sites do not answer GitHub's servers**, although they work from a connection in Namibia. Two test runs on
+  2026-12-20 reached 37 and 40 of the 46 enabled sources. Failed both times: `old-mutual-bursaries`,
+  `national-internship-programme`, `paratus`, `parliament`, `parliament-adverts` (and FNB, above). Failed once:
+  `pnet-capricorn`, `pnet-namibia`, `ssc-development-fund`. A source that keeps failing appears under "sources
+  failing". To check one from home, run `python watch.py --dry-run --seed --source <id>`.
+- Scanned PDFs are not read (no OCR). They are sent with a note instead.
+- Pages that need JavaScript are not supported. No enabled source needs it, so Playwright is not included.
+- If an employer advertises again with the same title and link, it counts as already seen. New text on the page is
+  still reported for `html_links` sources.
+- **FNB (Workday) is unreliable.** Its server often answers "too many requests" (HTTP 429), even to a single request.
+  When a run does get through, it picks up everything posted since the last successful one. Look at
+  [the site](https://firstrand.wd3.myworkdayjobs.com/FRB) yourself now and then, above all around the graduate
+  programme (the last one closed on 8 July 2026).
 - **Some sites do not answer GitHub's servers**, although they work from a connection in Namibia. In the first test on
   2026-12-20 these failed: `pnet-capricorn`, `pnet-namibia`, `old-mutual-bursaries`, `national-internship-programme`,
   `paratus`, `ssc-development-fund`, `parliament`, `parliament-adverts`. If they keep failing they appear under "sources
