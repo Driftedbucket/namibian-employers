@@ -1,0 +1,64 @@
+name: Watch job listings
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # UTC: 00:17, 06:17, 12:17, 18:17 (Namibia is UTC+2)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: dry-run prints what would be sent; seed records everything without sending
+        type: choice
+        options: [normal, dry-run, seed]
+        default: normal
+
+permissions:
+  contents: write # commit seen.json
+  issues: write # only used when NOTIFY_MODE is "issues"
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Check the sources
+        env:
+          MODE: ${{ inputs.mode }}
+          NOTIFY_MODE: ${{ secrets.NOTIFY_MODE || 'smtp' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          case "$MODE" in
+            dry-run) python watch.py --dry-run ;;
+            seed) python watch.py --seed ;;
+            *) python watch.py ;;
+          esac
+
+      # Also after a failed run: it records which sources failed.
+      - name: Save seen.json if it changed
+        if: ${{ !cancelled() }}
+        run: |
+          git add seen.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(state): update seen.json"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
