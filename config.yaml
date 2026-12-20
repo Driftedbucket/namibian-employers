@@ -1,0 +1,92 @@
+# Which postings are worth an email. Edit freely; the rules are in README.md.
+#
+# * Whole words only, plurals included ("intern" matches "interns", not "internal").
+# * End a word with * to match any ending ("cyber*" matches "cybersecurity").
+# * Short all-capital words (IT, AI, HR) are case-sensitive.
+
+include:
+  # A tech word in the TITLE always wins, even if an exclude word is there too.
+  tech:
+    - software
+    - developer
+    - programmer
+    - backend
+    - back-end
+    - data
+    - analytics
+    - machine learning
+    - ML
+    - AI
+    - ICT
+    - IT
+    - information technology
+    - computer science
+    - cyber*
+    - systems
+  programme:
+    - intern
+    - internship
+    - graduate
+    - trainee
+    - bursary
+    - scholarship
+    - WIL
+    - work integrated learning
+
+# An exclude word in the TITLE rejects a posting (unless a tech word is in the title).
+exclude:
+  - marketing
+  - HR
+  - human resource
+  - human capital
+  - accounting
+  - accountant
+  - procurement
+  - tender
+  - request for quotation
+  - request for proposal
+  - RFQ
+  - RFP
+  - bidding
+
+# How many different include words a PDF must contain when its title matches nothing.
+pdf_min_matches: 2
+
+# Also email PDFs that could not be read (scans, broken files) so you can check them.
+notify_unreadable_pdfs: true
+
+# New text on a watched page is reported if it has an include word or one of these.
+page_change_signals:
+  - applications open
+  - applications are open
+  - applications now open
+  - applications are now open
+  - now open
+  - apply now
+  - call for applications
+  - applications are invited
+
+# Aggregator ads that mention these are listed first inside their group.
+financial_terms:
+  - bank
+  - insurance
+  - financial
+  - fintech
+  - asset management
+  - NAMFISA
+  - Capricorn
+  - Sanlam
+  - Old Mutual
+  - Nedbank
+  - FNB
+  - FirstRand
+
+# Seconds unless the name says otherwise. Anything left out uses the default
+# in watcher/config.py.
+limits:
+  timeout: 20
+  delay_between_sources: 2
+  max_pdf_bytes: 10000000
+  max_pdf_pages: 15
+  max_pdfs_per_source: 10
+  failure_threshold: 3
