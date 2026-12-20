@@ -1,5 +1,6 @@
 # One entry per watched page. README.md explains how to add one.
 # financial: true puts an employer at the top of the email. fit: high | medium | low.
+# page_title: the page itself is the advert; the PDF report lists it under this title.
 # The options below `type` are documented at the top of fetchers/<type>.py.
 # Every enabled source was checked live on 2026-12-20; details are in recon/.
 
@@ -21,6 +22,7 @@ sources:
   - id: bon-gap
     name: Bank of Namibia (Graduate Accelerated Programme)
     url: https://www.bon.com.na/Knowledgehub/Graduate-Accelerated-Program-(GAP)-Applications.aspx
+    page_title: Graduate Accelerated Programme (GAP)
     type: html_links
     sector: Central bank
     financial: true
@@ -30,6 +32,7 @@ sources:
   - id: bon-bursary-undergraduate
     name: Bank of Namibia (undergraduate bursary)
     url: https://services.bon.com.na/undergraduate-bursaries/
+    page_title: Undergraduate Bursary
     type: json_text
     sector: Central bank
     financial: true
@@ -39,6 +42,7 @@ sources:
   - id: bon-bursary-postgraduate
     name: Bank of Namibia (postgraduate bursary)
     url: https://services.bon.com.na/postgraduate-external/
+    page_title: Postgraduate Bursary
     type: json_text
     sector: Central bank
     financial: true
@@ -121,6 +125,7 @@ sources:
   - id: sanlam-allianz-bursary
     name: SanlamAllianz Namibia (bursary)
     url: https://sanlamallianz.com.na/bursary
+    page_title: SanlamAllianz Bursary
     type: html_links
     sector: Insurance
     financial: true
@@ -130,6 +135,7 @@ sources:
   - id: old-mutual-bursaries
     name: Old Mutual Namibia (bursaries)
     url: https://www.oldmutual.com.na/careers/bursaries
+    page_title: Old Mutual Bursaries
     type: html_links
     sector: Insurance
     financial: true
@@ -207,6 +213,7 @@ sources:
   - id: mtc-bursary
     name: MTC (bursary)
     url: https://pravaone.io/mtc-bursary/
+    page_title: MTC Bursary
     type: html_links
     sector: Telecom
     fit: high
@@ -228,6 +235,8 @@ sources:
   - id: national-internship-programme
     name: National Internship Programme (MTC)
     url: https://nationalinternship.mtc.com.na/internships
+    closing_key: closing_date
+    level: internship
     type: json_list
     sector: Telecom
     fit: high
@@ -458,6 +467,7 @@ sources:
   - id: namcor-graduate-programme
     name: NAMCOR (graduate programme)
     url: https://www.namcor.com.na/ngdp/
+    page_title: NAMCOR Graduate Development Programme
     type: html_links
     sector: Energy / oil
     fit: medium
@@ -542,6 +552,7 @@ sources:
   - id: jobportunities
     name: JobPortunities
     url: https://jobportunities.net/Pages/Search-Jobs/
+    closing_key: closingDate
     type: json_list
     sector: Aggregator
     fit: medium
