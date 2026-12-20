@@ -58,6 +58,16 @@ def clean(text: str, limit: int = 300) -> str:
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "\u2026"
 
 
+def _limit(posting: Posting) -> int:
+    return 1500 if posting.kind == "page-change" else 300
+
+
+def redact(text: str) -> str:
+    """Without email addresses and phone numbers: issues may be public."""
+    text = re.sub(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", "[email]", text)
+    return re.sub(r"(?<![\w/])\+?\(?\d[\d ()-]{7,}\d", "[number]", text)
+
+
 def safe_url(url: str) -> str:
     """The URL if it is http(s), with characters that could break out of a link encoded."""
     url = "".join(c for c in url.strip() if c.isprintable())
@@ -92,7 +102,7 @@ def build_digest(items: list[Item], failing: list[str]) -> tuple[str, str, str]:
         page.append(f"<h3>{html.escape(source.name)}</h3><ul>")
         for item in members:
             p, url = item.posting, safe_url(item.posting.url)
-            title, snippet, note = clean(p.title, 200), clean(p.snippet), clean(p.note)
+            title, snippet, note = clean(p.title, 200), clean(p.snippet, _limit(p)), clean(p.note)
             text += [f"* {title}", f"  {url}"]
             text += [f"  {line}" for line in (snippet, note) if line]
             text += [f"  Source: {source.id}", ""]
@@ -121,7 +131,7 @@ def build_heartbeat(health: Health) -> tuple[str, str]:
     ]
     for heading, entries in (
         ("Sources failing", health.failing),
-        ("Failed on the latest run or two", health.unstable),
+        ("Failed on the latest run or two, or only partly read", health.unstable),
         ("Used to list postings, now lists none (page may have changed)", health.empty),
     ):
         if entries:
@@ -142,7 +152,7 @@ def build_issue(item: Item) -> tuple[str, str]:
     lines = [f"**{_md(clean(p.title, 200))}**", "", f"<{safe_url(p.url)}>", ""]
     for part in (p.snippet, p.note):
         if part:
-            lines += [_md(clean(part)), ""]
+            lines += [_md(redact(clean(part, _limit(p)))), ""]
     lines += [f"Source: `{item.source.id}`", "", f"<!-- posting:{p.key} -->"]
     return title, "\n".join(lines)
 
@@ -161,6 +171,7 @@ class SmtpNotifier:
     def _send(self, subject: str, text: str, page: str | None = None) -> None:
         _require(self.env, "SMTP_USER", "SMTP_PASS", "NOTIFY_TO")
         user = self.env["SMTP_USER"].strip()
+        accepted = False
         try:
             message = EmailMessage()
             message["Subject"] = subject
@@ -175,7 +186,10 @@ class SmtpNotifier:
                 # Google shows app passwords in groups of four; the spaces are not part of it.
                 smtp.login(user, "".join(self.env["SMTP_PASS"].split()))
                 smtp.send_message(message)
+                accepted = True
         except (smtplib.SMTPException, OSError, ValueError) as exc:
+            if accepted:  # only saying goodbye failed
+                return
             code = getattr(exc, "smtp_code", "")
             raise NotifyError(f"email not sent: {type(exc).__name__} {code}".strip()) from None
 
@@ -258,10 +272,11 @@ class DryRunNotifier:
         self.out(f"--- WOULD SEND HEARTBEAT ---\nSubject: {subject}\n\n{text}--- END ---")
 
 
-def make_notifier(env: Mapping[str, str] = os.environ, dry_run: bool = False) -> Any:
+def make_notifier(env: Mapping[str, str] = os.environ, dry_run: bool = False,
+                  out: Callable[[str], None] = print) -> Any:
     mode = (env.get("NOTIFY_MODE") or "smtp").strip().lower()
     if mode not in ("smtp", "issues"):
         raise ValueError("NOTIFY_MODE must be 'smtp' or 'issues'")
     if dry_run:
-        return DryRunNotifier()
+        return DryRunNotifier(out)
     return SmtpNotifier(env) if mode == "smtp" else IssuesNotifier(env)

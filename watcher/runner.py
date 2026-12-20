@@ -23,6 +23,8 @@ NAMIBIA = timezone(timedelta(hours=2))
 PDF_DEADLINE = 60   # seconds for one PDF
 PDF_BUDGET = 180    # seconds for all PDFs of one source
 PDF_ATTEMPTS = 3
+NOTICE_QUIET_DAYS = 7  # a "no vacancies" notice that flickers alerts once a week at most
+SKIPPED = "not checked, the run took too long"
 MIN_PDF_TEXT = 100  # characters; scans often contain a few stray ones
 T = TypeVar("T")
 
@@ -56,6 +58,8 @@ class Outcome:
     to_mark: list[str] = field(default_factory=list)  # seen, nothing to send
     page_lines: list[str] | None = None
     page_change_key: str | None = None  # page text is stored only once this is delivered
+    notice_gone: bool = False
+    pdf_attempts: dict[str, int] = field(default_factory=dict)
 
 
 class Runner:
@@ -77,10 +81,14 @@ class Runner:
     def run(self) -> int:
         started = time.monotonic()
         outcomes: list[Outcome] = []
-        for index, source in enumerate(self.sources):
+        # Sources that the last run had no time for go first.
+        queue = sorted(self.sources, key=lambda s: self.state.sources.get(s.id, {}).get("last_error") != SKIPPED)
+        for index, source in enumerate(queue):
             if time.monotonic() - started > self.limits["run_deadline"]:
-                log.warning("run deadline reached; %d source(s) not checked", len(self.sources) - index)
-                break
+                log.warning("%s: %s", source.id, SKIPPED)
+                self.state.record_failure(source.id, SKIPPED)
+                self.failed.append(source)
+                continue
             if index:
                 time.sleep(self.limits["delay_between_sources"])
             try:
@@ -134,7 +142,7 @@ class Runner:
         else:
             self._sort_fresh(source, fresh, ctx, outcome)
             self._page_change(source, postings, outcome)
-        self.state.record_success(source.id, len(postings))
+        self.state.record_success(source.id, len(postings), ctx.warnings)
         self.state.source(source.id)["baselined"] = True
         log.info("%s: %d posting(s), %d new, %d to send%s", source.id, len(postings), len(fresh),
                  len(outcome.to_send), " (baseline, not sent)" if baseline else "")
@@ -151,22 +159,22 @@ class Runner:
 
     def _sort_fresh(self, source: Source, fresh: list[Posting], ctx: FetchContext, outcome: Outcome) -> None:
         record = self.state.source(source.id)
-        retries: dict[str, int] = {}
         started, pdfs = time.monotonic(), 0
         for p in fresh:
             relevant = self.matcher.is_relevant(p)
             is_pdf = normalise_url(p.url).split("?")[0].lower().endswith(".pdf")
-            if is_pdf and not self.matcher.excluded_by_title(p):
+            if is_pdf and (relevant or self.matcher.needs_pdf(p)):
                 if pdfs < self.limits["max_pdfs_per_source"] and time.monotonic() - started < PDF_BUDGET:
                     pdfs += 1
                     problem, retryable = self._read_pdf(p, ctx)
                     attempts = record.get("pdf_retry", {}).get(p.key, 0) + 1
                     relevant = relevant or self.matcher.is_relevant(p)
                     if problem and not relevant:
-                        if retryable and attempts < PDF_ATTEMPTS:
-                            retries[p.key] = attempts
-                            continue  # not marked as seen, so the next run tries again
-                        if self.cfg.get("notify_unreadable_pdfs", True):
+                        if retryable:
+                            outcome.pdf_attempts[p.key] = attempts
+                            if attempts < PDF_ATTEMPTS:
+                                continue  # not marked as seen, so the next run tries again
+                        if self.cfg.get("notify_unreadable_pdfs", True) and not self.matcher.excluded_by_title(p):
                             relevant = True
                             p.note = f"{problem} Open it to see whether it is relevant."
                     p.snippet = p.snippet or p.pdf_text[:300]
@@ -177,13 +185,11 @@ class Runner:
                 outcome.to_send.append(Item(source, p, source.financial or self.matcher.is_financial(p)))
             else:
                 outcome.to_mark.append(p.key)
-        record.pop("pdf_retry", None)
-        if retries:
-            record["pdf_retry"] = retries
 
     @staticmethod
     def _read_pdf(p: Posting, ctx: FetchContext) -> tuple[str, bool]:
         """Fills p.pdf_text. Returns (problem or "", whether trying again may help)."""
+        ctx.pdf_incomplete = False
         try:
             p.pdf_text = call_with_deadline(lambda: pdf_fetcher.read_pdf(p.url, ctx), PDF_DEADLINE)
         except TooLarge:
@@ -193,28 +199,42 @@ class Runner:
             return "The PDF could not be read.", True
         if len(p.pdf_text.strip()) < MIN_PDF_TEXT:
             return "The PDF has little or no readable text (probably a scan).", False
+        if ctx.pdf_incomplete:
+            return "Only part of the PDF could be read.", False
         return "", False
 
     def _page_change(self, source: Source, postings: list[Posting], outcome: Outcome) -> None:
         """Report new text on the page, unless it only repeats a listed posting."""
         if outcome.page_lines is None or "page_hash" not in self.state.source(source.id):
             return
-        titles = {normalise_title(p.title) for p in postings}
+        titles = [f" {normalise_title(p.title)} " for p in postings]
         hits = []
         for line in self.state.new_lines(source.id, outcome.page_lines):
-            if normalise_title(line) in titles:
+            if any(f" {normalise_title(line)} " in title for title in titles):
                 continue
             if self.matcher.is_relevant(Posting(source.id, "", source.url, line, kind="page-change")):
                 hits.append(line)
-        if self._notice_shown(source, outcome.page_lines) is False and self.state.source(source.id).get("notice"):
+        hits.sort(key=lambda line: not self.matcher.tech.found(line))
+        if self._notice_gone(source, outcome.page_lines):
+            outcome.notice_gone = True
             hits.insert(0, f'The notice "{source.options["empty_notice"]}" is gone')
         if not hits:
             return
+        shown = [line[:200] for line in hits[:6]]
+        if len(hits) > len(shown):
+            shown.append(f"and {len(hits) - len(shown)} more line(s)")
         digest = line_hash("\n".join(sorted(hits)) + self.today.isoformat())
         change = Posting(source.id, f"Page text changed [{digest}]", source.url,
-                         " / ".join(hits)[:600], kind="page-change")
+                         " / ".join(shown), kind="page-change")
         outcome.to_send.append(Item(source, change, source.financial))
         outcome.page_change_key = change.key
+
+    def _notice_gone(self, source: Source, lines: list[str]) -> bool:
+        record = self.state.source(source.id)
+        if self._notice_shown(source, lines) is not False or not record.get("notice"):
+            return False
+        last = record.get("notice_alert")
+        return not last or (self.today - date.fromisoformat(last)).days >= NOTICE_QUIET_DAYS
 
     @staticmethod
     def _notice_shown(source: Source, lines: list[str]) -> bool | None:
@@ -233,20 +253,36 @@ class Runner:
         except NotifyError as exc:
             log.error("notification failed, will retry next run: %s", exc)
             return exc.delivered, False
+        except Exception as exc:  # noqa: BLE001 - the state must still be saved
+            log.error("notification failed, will retry next run: %s", type(exc).__name__)
+            return set(), False
 
     def _commit(self, outcomes: list[Outcome], delivered: set[str]) -> None:
-        stamp = self.now.isoformat()
         for outcome in outcomes:
-            sent = [i.posting.key for i in outcome.to_send if i.posting.key in delivered]
-            for key in outcome.to_mark + sent:
-                if key != outcome.page_change_key:  # page changes live in the page record
-                    self.state.mark_seen(key, stamp)
-            change_pending = outcome.page_change_key and outcome.page_change_key not in delivered
-            if outcome.page_lines is not None and not change_pending:
-                self.state.record_page(outcome.source.id, outcome.page_lines, self.today)
-                shown = self._notice_shown(outcome.source, outcome.page_lines)
-                if shown is not None:
-                    self.state.source(outcome.source.id)["notice"] = shown
+            try:
+                self._commit_one(outcome, delivered)
+            except Exception as exc:  # noqa: BLE001 - what the others delivered must be recorded
+                log.error("%s: cannot record the result: %s", outcome.source.id, type(exc).__name__)
+
+    def _commit_one(self, outcome: Outcome, delivered: set[str]) -> None:
+        stamp = self.now.isoformat()
+        record = self.state.source(outcome.source.id)
+        sent = [i.posting.key for i in outcome.to_send if i.posting.key in delivered]
+        for key in outcome.to_mark + sent:
+            if key != outcome.page_change_key:  # page changes live in the page record
+                self.state.mark_seen(key, stamp)
+        # Attempts count until the advert is dealt with, also if the email failed.
+        record.pop("pdf_retry", None)
+        if attempts := {k: n for k, n in outcome.pdf_attempts.items() if not self.state.is_seen(k)}:
+            record["pdf_retry"] = attempts
+        change_pending = outcome.page_change_key and outcome.page_change_key not in delivered
+        if outcome.page_lines is not None and not change_pending:
+            self.state.record_page(outcome.source.id, outcome.page_lines, self.today)
+            shown = self._notice_shown(outcome.source, outcome.page_lines)
+            if shown is not None:
+                record["notice"] = shown
+            if outcome.notice_gone:
+                record["notice_alert"] = self.today.isoformat()
 
     def health(self) -> Health:
         health = Health(checked=len(self.ok) + len(self.failed), ok=len(self.ok),
@@ -260,6 +296,8 @@ class Runner:
                 line = (f"{source.name} ({source.id}): {failures} run(s) in a row. "
                         f"{rec.get('last_error', '')}. Page: {source.url}")
                 (health.failing if failures >= self.limits["failure_threshold"] else health.unstable).append(line)
+            elif rec.get("warning"):
+                health.unstable.append(f"{source.name} ({source.id}): {rec['warning']}. Page: {source.url}")
             elif rec.get("empty_runs", 0) >= 3:
                 health.empty.append(f"{source.name} ({source.id}) {source.url}")
         return health
@@ -278,6 +316,9 @@ class Runner:
             self.notifier.send_heartbeat(self.health())
         except NotifyError as exc:
             log.error("heartbeat failed, will retry next run: %s", exc)
+            return False
+        except Exception as exc:  # noqa: BLE001 - the state must still be saved
+            log.error("heartbeat failed, will retry next run: %s", type(exc).__name__)
             return False
         self.state.last_heartbeat = self.today.isoformat()
         return True

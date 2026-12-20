@@ -120,3 +120,10 @@ def test_notify_mode():
     assert isinstance(make_notifier({"NOTIFY_MODE": "Issues"}), IssuesNotifier)
     with pytest.raises(ValueError):
         make_notifier({"NOTIFY_MODE": "sms"})
+
+
+def test_public_issues_do_not_show_contact_details(make_source):
+    it = item(make_source)
+    it.posting.snippet = "Contact Jo at jo.doe@corp.com.na or +264 61 123 4567 before 15 January 2027"
+    body = build_issue(it)[1]
+    assert "corp.com" not in body and "123 4567" not in body and "15 January 2027" in body
