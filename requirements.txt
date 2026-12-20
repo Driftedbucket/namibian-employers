@@ -3,3 +3,4 @@ beautifulsoup4==4.*
 lxml>=5,<7
 pyyaml==6.*
 pypdf>=5,<7
+reportlab>=4,<5
