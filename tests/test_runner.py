@@ -244,3 +244,13 @@ def test_pdfs_over_the_cap_wait_for_the_next_run(world, monkeypatch):
     assert len(world.sent) == 2
     world.run()
     assert sorted(world.sent) == ["Vacancy 0", "Vacancy 1", "Vacancy 2"]
+
+
+def test_vanished_empty_notice_is_reported_once(world):
+    world.meta["a"] = {"empty_notice": "no jobs available"}
+    world.sites["a"], world.lines["a"] = [], ["Jobs", "There are currently No jobs available."]
+    world.run()
+    world.lines["a"] = ["Jobs"]
+    world.run()
+    world.run()
+    assert len(world.sent) == 1 and "is gone" in world.mail.digests[0][0][0].snippet

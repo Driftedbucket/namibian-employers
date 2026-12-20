@@ -203,6 +203,8 @@ class Runner:
                 continue
             if self.matcher.is_relevant(Posting(source.id, "", source.url, line, kind="page-change")):
                 hits.append(line)
+        if self._notice_shown(source, outcome.page_lines) is False and self.state.source(source.id).get("notice"):
+            hits.insert(0, f'The notice "{source.options["empty_notice"]}" is gone')
         if not hits:
             return
         digest = line_hash("\n".join(sorted(hits)) + self.today.isoformat())
@@ -210,6 +212,13 @@ class Runner:
                          " / ".join(hits)[:600], kind="page-change")
         outcome.to_send.append(Item(source, change, source.financial))
         outcome.page_change_key = change.key
+
+    @staticmethod
+    def _notice_shown(source: Source, lines: list[str]) -> bool | None:
+        """Is the configured "no vacancies" text on the page? Some portals load their
+        list with JavaScript, so its disappearance is the only visible sign of a job."""
+        notice = source.options.get("empty_notice")
+        return notice.casefold() in " ".join(lines).casefold() if notice else None
 
     # -- after all sources -------------------------------------------------
     def _notify(self, items: list[Item]) -> tuple[set[str], bool]:
@@ -232,6 +241,9 @@ class Runner:
             change_pending = outcome.page_change_key and outcome.page_change_key not in delivered
             if outcome.page_lines is not None and not change_pending:
                 self.state.record_page(outcome.source.id, outcome.page_lines, self.today)
+                shown = self._notice_shown(outcome.source, outcome.page_lines)
+                if shown is not None:
+                    self.state.source(outcome.source.id)["notice"] = shown
 
     def health(self) -> Health:
         health = Health(checked=len(self.ok) + len(self.failed), ok=len(self.ok),
