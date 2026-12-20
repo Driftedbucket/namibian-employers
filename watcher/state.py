@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 VERSION = 1
-MAX_LINES = 4000          # per source
+MAX_LINES = 20_000        # per source
 FORGET_LINES_AFTER = 30   # days; a line that returns after this counts as new again
 MAX_FAILURES = 99
 
@@ -19,7 +19,7 @@ class StateError(Exception):
 
 
 def line_hash(line: str) -> str:
-    return hashlib.sha256(" ".join(line.casefold().split()).encode("utf-8")).hexdigest()[:10]
+    return hashlib.sha256(" ".join(line.casefold().split()).encode("utf-8", "replace")).hexdigest()[:10]
 
 
 class State:
@@ -76,8 +76,11 @@ class State:
         rec["last_error"] = error[:200]
         return rec["failures"]
 
-    def record_success(self, source_id: str, count: int) -> None:
+    def record_success(self, source_id: str, count: int, warnings: Iterable[str] = ()) -> None:
         rec = self.source(source_id)
+        rec.pop("warning", None)
+        if warning := "; ".join(warnings)[:200]:
+            rec["warning"] = warning
         rec["failures"] = 0
         rec.pop("last_error", None)
         # A source that used to list things and now lists nothing may have been redesigned.
@@ -91,13 +94,13 @@ class State:
     def new_lines(self, source_id: str, lines: Iterable[str]) -> list[str]:
         rec = self.sources.get(source_id, {})
         known = set(rec.get("lines", [])) | set(rec.get("gone", {}))
-        return [line for line in lines if line_hash(line) not in known]
+        return [line for line in list(lines)[:MAX_LINES] if line_hash(line) not in known]
 
     def record_page(self, source_id: str, lines: list[str], today: date) -> None:
         """Store hashes of the current lines. Lines that vanish are remembered for
         a month so a rotating banner does not alert every time it comes round."""
         rec = self.source(source_id)
-        current = set(list(dict.fromkeys(line_hash(line) for line in lines))[:MAX_LINES])
+        current = {line_hash(line) for line in lines[:MAX_LINES]}
         cutoff = (today - timedelta(days=FORGET_LINES_AFTER)).isoformat()
         gone = {h: d for h, d in rec.get("gone", {}).items() if h not in current and d >= cutoff}
         for h in rec.get("lines", []):
