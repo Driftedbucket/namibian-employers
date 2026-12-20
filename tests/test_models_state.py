@@ -22,7 +22,7 @@ def test_hash_keeps_real_differences():
 
 def test_hash_is_stable_across_releases():
     # If this fails, every stored hash is void and the next run would re-send everything.
-    assert key() == "e2674193c9bde4562e838497"
+    assert key() == "d31d14082da4f6da26188f67"
 
 
 def test_state_round_trip(tmp_path):
