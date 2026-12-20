@@ -1,0 +1,661 @@
+{
+ "last_heartbeat": null,
+ "postings": {
+  "01037fe9a39807e7190adc04": "2026-12-20T21:42:51+00:00",
+  "02110b4ea0cb6ac4652dc728": "2026-12-20T21:42:51+00:00",
+  "050cfce2d5940cd0539afbf9": "2026-12-20T21:42:51+00:00",
+  "059474c0f4e9f1c8aedc6249": "2026-12-20T21:42:51+00:00",
+  "08a677f7fa87a9065d5be258": "2026-12-20T21:42:51+00:00",
+  "09608bdfc2d68d8f15071660": "2026-12-20T21:42:51+00:00",
+  "0a0cc34796fd21b4c7650234": "2026-12-20T21:42:51+00:00",
+  "0af30235fe7dae817ef0e04f": "2026-12-20T21:42:51+00:00",
+  "0e098786b51195f00097dd5f": "2026-12-20T21:42:51+00:00",
+  "125e417efb2cf5949311419b": "2026-12-20T21:42:51+00:00",
+  "1b20161f4d4077ed7fb85c80": "2026-12-20T21:42:51+00:00",
+  "1c1ed4e8a3bda8b5500fa293": "2026-12-20T21:42:51+00:00",
+  "1cc134543ef4ceb572bf2d15": "2026-12-20T21:42:51+00:00",
+  "2061532002563bd47809fb74": "2026-12-20T21:42:51+00:00",
+  "20668d52f891ac901b6cfcfd": "2026-12-20T21:42:51+00:00",
+  "264c25cdb65be5093b410673": "2026-12-20T21:42:51+00:00",
+  "26a0b101ade701618a8dc5b7": "2026-12-20T21:42:51+00:00",
+  "27936ebc696277f7d15b87a9": "2026-12-20T21:42:51+00:00",
+  "2d94c89ce891dd45a772a588": "2026-12-20T21:42:51+00:00",
+  "2ff29bbba2870859d0b6c13b": "2026-12-20T21:42:51+00:00",
+  "3b7d28fb623e57b0c1eaa500": "2026-12-20T21:42:51+00:00",
+  "3c2a01d23e9bc4f872d4675b": "2026-12-20T21:42:51+00:00",
+  "45d0bf71e6266f780b9ae908": "2026-12-20T21:42:51+00:00",
+  "473e5485403fb7f8a03e83b8": "2026-12-20T21:42:51+00:00",
+  "48471670fb1f4e27b87c1489": "2026-12-20T21:42:51+00:00",
+  "487136e20d03ea963f39666b": "2026-12-20T21:42:51+00:00",
+  "4a488f43cb1e805ea9b19579": "2026-12-20T21:42:51+00:00",
+  "4ce1f34d9e2ae4686594de94": "2026-12-20T21:42:51+00:00",
+  "4d80112488ba6292178ad494": "2026-12-20T21:42:51+00:00",
+  "4e930bd6fceb56c0cf8edbab": "2026-12-20T21:42:51+00:00",
+  "503d0aec0afddb9cdd28d629": "2026-12-20T21:42:51+00:00",
+  "50dfcebe8c2ee23ae8a64a03": "2026-12-20T21:42:51+00:00",
+  "530754df020c966f28ef131d": "2026-12-20T21:42:51+00:00",
+  "54b54d481b9c14e8cb12e45b": "2026-12-20T21:42:51+00:00",
+  "5519247282e5bff94259f54e": "2026-12-20T21:42:51+00:00",
+  "558ccfec6714b32c4444c8ef": "2026-12-20T21:42:51+00:00",
+  "55dfccb1e8cfbb79833cd564": "2026-12-20T21:42:51+00:00",
+  "55ed016662560bc8cdb93f7f": "2026-12-20T21:42:51+00:00",
+  "56caee4d3b211058819a6826": "2026-12-20T21:42:51+00:00",
+  "5a82211bb97cb96f9e2a1afb": "2026-12-20T21:42:51+00:00",
+  "5ba15f95ed2774458780524f": "2026-12-20T21:42:51+00:00",
+  "5bec0c10392c42b0133b3c43": "2026-12-20T21:42:51+00:00",
+  "62e89f5afdd281d2e03c9992": "2026-12-20T21:42:51+00:00",
+  "6d09237657d156d38cb526c2": "2026-12-20T21:42:51+00:00",
+  "719d5852a6b57f674166f694": "2026-12-20T21:42:51+00:00",
+  "72edfd5db2b3e5230194fddb": "2026-12-20T21:42:51+00:00",
+  "72f8131958b38d4f7c17c8a2": "2026-12-20T21:42:51+00:00",
+  "74c073f0154fc07f9ce26e1a": "2026-12-20T21:42:51+00:00",
+  "75fe7714009de7c660e41498": "2026-12-20T21:42:51+00:00",
+  "76526dbd942d0a0093f2f1c0": "2026-12-20T21:42:51+00:00",
+  "792cbd5cb132a8239b44993c": "2026-12-20T21:42:51+00:00",
+  "7a261702cd833329a932ec81": "2026-12-20T21:42:51+00:00",
+  "7b665377d48cf505ec6bf742": "2026-12-20T21:42:51+00:00",
+  "7e9df07f533bda6b563ac66d": "2026-12-20T21:42:51+00:00",
+  "809e6fae9b3082529016dec5": "2026-12-20T21:42:51+00:00",
+  "817dad5f27104d5b02ce4b13": "2026-12-20T21:42:51+00:00",
+  "87e65693af07e683c78d12d5": "2026-12-20T21:42:51+00:00",
+  "8b7319fe6545c809c5e24721": "2026-12-20T21:42:51+00:00",
+  "8ef82b1ad69f90c845ffa4e5": "2026-12-20T21:42:51+00:00",
+  "94bb4b5d6d24bab22264fbc9": "2026-12-20T21:42:51+00:00",
+  "9c5daa1bbb85ff6ed050070e": "2026-12-20T21:42:51+00:00",
+  "9e76207dab0719da7faf7744": "2026-12-20T21:42:51+00:00",
+  "a30c0e3d1121f2278f31b1eb": "2026-12-20T21:42:51+00:00",
+  "a52884a20542b82bc9790e95": "2026-12-20T21:42:51+00:00",
+  "a9121256749d4a57d3001df8": "2026-12-20T21:42:51+00:00",
+  "b8c56101e557a85f5bce5cb6": "2026-12-20T21:42:51+00:00",
+  "ba2154403c20a6611933c7e9": "2026-12-20T21:42:51+00:00",
+  "bc5c4c7c67b35adb0d3bfacc": "2026-12-20T21:42:51+00:00",
+  "cd9708606052ee373c42652a": "2026-12-20T21:42:51+00:00",
+  "d4abdd3a3bb07d2ca6c19437": "2026-12-20T21:42:51+00:00",
+  "d7a240052bca145449a1bba6": "2026-12-20T21:42:51+00:00",
+  "d7f461f1d176a503b2a8edf9": "2026-12-20T21:42:51+00:00",
+  "d81ffd0913e5fdbcef941177": "2026-12-20T21:42:51+00:00",
+  "d8cbee5d3df7ba18e6008101": "2026-12-20T21:42:51+00:00",
+  "dac227a24d817e15896c08e2": "2026-12-20T21:42:51+00:00",
+  "dcada8f8b69651a2d3081113": "2026-12-20T21:42:51+00:00",
+  "dd94ac4578c2ce128fad4ce0": "2026-12-20T21:42:51+00:00",
+  "df6dacb4dabf78b9a689ddef": "2026-12-20T21:42:51+00:00",
+  "e3dea55290cf5f2812df371d": "2026-12-20T21:42:51+00:00",
+  "e80f0e3e7a4b2475eb9802a6": "2026-12-20T21:42:51+00:00",
+  "e81d10cfc74990be065a5470": "2026-12-20T21:42:51+00:00",
+  "eb28505f4e0390e64ac84d3f": "2026-12-20T21:42:51+00:00",
+  "ec94340f9d3d51f1fd3e8a18": "2026-12-20T21:42:51+00:00",
+  "ef75149cfa0df8eda73cf8c6": "2026-12-20T21:42:51+00:00",
+  "f006c1c085c5283a66464755": "2026-12-20T21:42:51+00:00",
+  "f0bfd0856019b4038a8fc806": "2026-12-20T21:42:51+00:00",
+  "f2b58bead1a91930f0772498": "2026-12-20T21:42:51+00:00",
+  "f63f014028bd78e43b3a1714": "2026-12-20T21:42:51+00:00",
+  "f81a084a3732b3ac3169af6b": "2026-12-20T21:42:51+00:00",
+  "f86beba633a9d91d4468be4c": "2026-12-20T21:42:51+00:00",
+  "f97518e1a0e5f84c80480108": "2026-12-20T21:42:51+00:00",
+  "f982d732a50b74921a98bcc4": "2026-12-20T21:42:51+00:00",
+  "fa842ec5be10d998d8f29dfc": "2026-12-20T21:42:51+00:00",
+  "fd5e17afdc3855a0f9ad9cbb": "2026-12-20T21:42:51+00:00",
+  "fd76299fe76586a8af7eeba0": "2026-12-20T21:42:51+00:00"
+ },
+ "sources": {
+  "altus-ict": {
+   "baselined": true,
+   "failures": 0,
+   "had_postings": true
+  },
+  "bank-of-namibia": {
+   "baselined": true,
+   "failures": 0,
+   "had_postings": true
+  },
+  "bon-bursary-postgraduate": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "07c8ab45ea",
+    "0f0fce4e3d",
+    "15fa6b9bbe",
+    "26e877048a",
+    "29e860c6dd",
+    "2ecab134d3",
+    "3714ad3ff8",
+    "4ffa3435c2",
+    "56ef93d65a",
+    "5a5bfbde1c",
+    "5d6db85574",
+    "74ae537a0d",
+    "74b3bf8652",
+    "7b972de5b3",
+    "804a0cbb9d",
+    "84a031d3f4",
+    "8e05cfd040",
+    "adb48b5bc7",
+    "b1494f73d9",
+    "c2ee4d94f4",
+    "cfc2b8e1d9",
+    "d983eab8c4",
+    "de06ade099",
+    "de761e2a79",
+    "e1c9201b96",
+    "e2d39ec481"
+   ],
+   "page_hash": "ea52d0c0211ffc6a"
+  },
+  "bon-bursary-undergraduate": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "0750a45f77",
+    "26e877048a",
+    "2f0c24a26b",
+    "34e40f4656",
+    "3714ad3ff8",
+    "4511bd6fbf",
+    "45bfdb9386",
+    "45f74136ec",
+    "6618cea0e3",
+    "6eedd0f74c",
+    "7192392863",
+    "74b3bf8652",
+    "84a031d3f4",
+    "a4fa95fbab",
+    "adedd49ec4",
+    "b4be892196",
+    "c00446bf7f",
+    "c794a453c6",
+    "de761e2a79",
+    "ea7799971b",
+    "ee8c5db8d9",
+    "f3d420e9e3",
+    "f88d9cd7ad"
+   ],
+   "page_hash": "edc5940a2fc1b86e"
+  },
+  "bon-gap": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "had_postings": true,
+   "lines": [
+    "08b31988b5",
+    "08ebcf5fa7",
+    "0f813e9f6a",
+    "21b66ad56c",
+    "2faae383a1",
+    "44ec14d25a",
+    "6ccc7f7efc",
+    "705dd3f93b",
+    "7192392863",
+    "74b3bf8652",
+    "8192e3f576",
+    "82909d73e9",
+    "9641fbe559",
+    "965aac16c8",
+    "9ad0e219a2",
+    "a1495f7d67",
+    "b15ffc36f3",
+    "b31c87a7a8",
+    "c3e1b9ab18",
+    "c55a171095",
+    "c87befbb38",
+    "d3fa915e79",
+    "e533b49583",
+    "f29fe8bcbd"
+   ],
+   "page_hash": "c40f0d3850dcad3a"
+  },
+  "capricorn": {
+   "baselined": true,
+   "failures": 0,
+   "had_postings": true
+  },
+  "debeers-smartrecruiters": {
+   "baselined": true,
+   "failures": 0
+  },
+  "debmarine-bursaries": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "35f3f3531c",
+    "3f58bd57d9",
+    "796562148d",
+    "8627943976",
+    "8a1c0d5a32",
+    "8c841f4da4",
+    "eba6c60058",
+    "ec1daf6c48"
+   ],
+   "page_hash": "1665e28b624d22b0"
+  },
+  "debmarine-vacancies": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "166421c4c0",
+    "316572948b",
+    "4c0a9d0f64",
+    "4de6042684",
+    "7113b70c6d",
+    "7a51caf995",
+    "8c67643447",
+    "b24e087dfc",
+    "e918fdbd84"
+   ],
+   "page_hash": "bd9cc0a3d7742a90"
+  },
+  "fnb-namibia": {
+   "failures": 1,
+   "last_error": "HTTP 429 from https://firstrand.wd3.myworkdayjobs.com/wday/cxs/firstrand/FRB/jobs"
+  },
+  "jobportunities": {
+   "baselined": true,
+   "failures": 0,
+   "had_postings": true
+  },
+  "meatco": {
+   "failures": 1,
+   "last_error": "content_selector 'section.about-style1-area' matches nothing on https://www.meatco.com.na/index/vacancies"
+  },
+  "mtc-bursary": {
+   "failures": 1,
+   "last_error": "content_selector 'main' matches nothing on https://pravaone.io/mtc-bursary/"
+  },
+  "mtc-bursary-page": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "had_postings": true,
+   "lines": [
+    "075e5a0bd4",
+    "0b401b6b5c",
+    "1038192253",
+    "199e12e6a5",
+    "1cd16ce62e",
+    "27cc7e43de",
+    "30e1e5d392",
+    "3342b1d7b2",
+    "3c54d0f984",
+    "433e3be710",
+    "49566be7de",
+    "4b83bfcba6",
+    "55e7a86198",
+    "56d8ae558c",
+    "5b9d3c002f",
+    "6507e1c92c",
+    "68ff63fb82",
+    "71ad569ff5",
+    "733556f0b3",
+    "74b3bf8652",
+    "7ca81f2823",
+    "7e236921c3",
+    "7eacbbcd07",
+    "874e5e824b",
+    "8d7f8a990d",
+    "a902b7e650",
+    "aaec43f1ed",
+    "b048d86ec9",
+    "b45dd0b227",
+    "bef8f75aaf",
+    "c599413e55",
+    "cb069ab06f",
+    "cdb4ee2aea",
+    "e916fe6729",
+    "eeda4ca209",
+    "f4e257b4c9",
+    "f97b369cd7",
+    "fa209affad",
+    "fddddd801b"
+   ],
+   "page_hash": "0daf3ae4a40768d2"
+  },
+  "namcor": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "01c60bbe88",
+    "188d5f66c6",
+    "2118cf3cda",
+    "4bd19e3a31",
+    "4ea1405881",
+    "51d2361f4f",
+    "5d9a17cb70",
+    "9a2ddc7a12",
+    "a85f2abc33",
+    "c125d0397b",
+    "cdb4ee2aea",
+    "ce970cef8c",
+    "dda3d66b58"
+   ],
+   "notice": true,
+   "page_hash": "2de8567359dcc050"
+  },
+  "namcor-graduate-programme": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "had_postings": true,
+   "lines": [
+    "0fb480b510",
+    "2a51691afb",
+    "3f6cf7e746"
+   ],
+   "page_hash": "423cdd4d069b36f2"
+  },
+  "namdeb-bursaries": {
+   "failures": 1,
+   "last_error": "content_selector '.wpb-content-wrapper' matches nothing on https://namdeb.com/opportunities/tertiary/"
+  },
+  "namdeb-vacancies": {
+   "failures": 1,
+   "last_error": "content_selector '.wpb-content-wrapper' matches nothing on https://namdeb.com/opportunities/vacancies/"
+  },
+  "namfisa": {
+   "baselined": true,
+   "failures": 0
+  },
+  "namport": {
+   "failures": 1,
+   "last_error": "content_selector '#content_div' matches nothing on https://www.namport.com.na/careers/28/"
+  },
+  "nampower-bursaries": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "02a63590df",
+    "03cf30903b",
+    "0942327dfc",
+    "10f91d318a",
+    "1155c9b874",
+    "11a62c2341",
+    "1bcf734746",
+    "4113a4ffdc",
+    "5cdda8daf0",
+    "5ef5ef0364",
+    "6219f40509",
+    "6e6ff0a8e3",
+    "8db71ed28b",
+    "913a4cb91b",
+    "9be114b488",
+    "a8edbe7f39",
+    "aedbdca4d8",
+    "b2944509df",
+    "b8f63c859b",
+    "ceccb34f71",
+    "e6eaea18e8",
+    "fb05d85fc5"
+   ],
+   "page_hash": "07c6446032626796"
+  },
+  "nampower-jobs": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "03cf30903b",
+    "0942327dfc",
+    "0bc69f5b8d",
+    "11a62c2341",
+    "1bcf734746",
+    "20f448f78c",
+    "4113a4ffdc",
+    "5ef5ef0364",
+    "6219f40509",
+    "8db71ed28b",
+    "913a4cb91b",
+    "9be114b488",
+    "b2944509df",
+    "e6eaea18e8"
+   ],
+   "page_hash": "1b4f53ba5665ecb2"
+  },
+  "namra": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "01c60bbe88",
+    "188d5f66c6",
+    "2118cf3cda",
+    "4bd19e3a31",
+    "4ea1405881",
+    "51d2361f4f",
+    "5d9a17cb70",
+    "9a2ddc7a12",
+    "a85f2abc33",
+    "c125d0397b",
+    "cdb4ee2aea",
+    "ce970cef8c",
+    "dda3d66b58"
+   ],
+   "notice": true,
+   "page_hash": "2de8567359dcc050"
+  },
+  "national-internship-programme": {
+   "failures": 1,
+   "last_error": "ConnectTimeout at https://apinationalinternship.mtc.com.na/availableInternships/getAllOpenAvailableInternships"
+  },
+  "nedbank": {
+   "failures": 1,
+   "last_error": "ConnectTimeout at https://jobs.nedbank.co.za/search/?q=&locationsearch=Namibia"
+  },
+  "nsfaf-scholarships": {
+   "baselined": true,
+   "failures": 0,
+   "had_postings": true
+  },
+  "nsfaf-vacancies": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "062dfeaf60",
+    "956431c99f",
+    "a1f7a86d2d",
+    "b673cfe15e",
+    "c68414d6cd",
+    "dfc3376b82"
+   ],
+   "page_hash": "fa6464849a578b9b"
+  },
+  "old-mutual-bursaries": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "0010a0b1a7",
+    "001aabd714",
+    "01e5c7b42c",
+    "02033d1922",
+    "0998da490a",
+    "0c03058694",
+    "11d4041795",
+    "11f09a9a33",
+    "13e65ce574",
+    "1a4ec8e076",
+    "1fac8e2802",
+    "2374d91794",
+    "2419329067",
+    "2b72811d5f",
+    "2d711642b7",
+    "2df296448e",
+    "38f7e2b2c8",
+    "39d529d245",
+    "3abe9a043f",
+    "3d59f7548e",
+    "428821350e",
+    "477ffac097",
+    "48ee046028",
+    "4a0a339b0c",
+    "4bd19e3a31",
+    "4ea1405881",
+    "53847f301b",
+    "5818329505",
+    "5f75934066",
+    "6252ad0ac7",
+    "723c08b3b2",
+    "7284e7b530",
+    "739bf484f7",
+    "75490bd7b9",
+    "77dfcc0955",
+    "80b15e4d2e",
+    "84308bea45",
+    "8627943976",
+    "8827bf407d",
+    "8a91bb3472",
+    "913a4cb91b",
+    "96726f4321",
+    "a01528008d",
+    "a61808fe40",
+    "afe2d3a56d",
+    "b18660eee8",
+    "b81c8201ac",
+    "bd1270a71d",
+    "c4dd25a9f0",
+    "c78bbcaac9",
+    "c9479b6529",
+    "cacb8a7037",
+    "ce2c0bc132",
+    "de0f69d92e",
+    "e4d53d50ef",
+    "f4116002dd",
+    "f60ed56a9c",
+    "f6fc471e22",
+    "f7e706f571",
+    "fe746190e5",
+    "ff7cc4579e"
+   ],
+   "page_hash": "411d91519e81f734"
+  },
+  "ongwediva": {
+   "failures": 1,
+   "last_error": "item_selector matches nothing at https://ongwediva.com.na/vacancies/"
+  },
+  "paratus": {
+   "failures": 1,
+   "last_error": "ConnectionError at https://jobs-na.paratus.africa/jobs"
+  },
+  "parliament": {
+   "failures": 1,
+   "last_error": "ConnectTimeout at https://www.parliament.na/vacancies/"
+  },
+  "parliament-adverts": {
+   "failures": 1,
+   "last_error": "ConnectTimeout at https://www.parliament.na/job-openings/"
+  },
+  "pnet-capricorn": {
+   "failures": 1,
+   "last_error": "ReadTimeout at https://www.pnet.co.za/cmp/en/Capricorn-6022/jobs"
+  },
+  "pnet-namibia": {
+   "baselined": true,
+   "failures": 0,
+   "had_postings": true
+  },
+  "rossing": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "had_postings": true,
+   "lines": [
+    "0915d11275",
+    "2715f5eb02",
+    "600acfa5f5",
+    "8d974fa716",
+    "8e0d3c7787",
+    "b0fb9bdff9",
+    "b3282b8209",
+    "d15783fca2",
+    "d9f4d0af13",
+    "e2cc887d80"
+   ],
+   "page_hash": "746ec739a8e15b7d"
+  },
+  "sanlam-allianz": {
+   "failures": 1,
+   "last_error": "item_selector matches nothing at https://sanlamallianz.com.na/careeropportunities"
+  },
+  "sanlam-allianz-bursary": {
+   "failures": 1,
+   "last_error": "content_selector '.bursary-page' matches nothing on https://sanlamallianz.com.na/bursary"
+  },
+  "ssc-development-fund": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "had_postings": true,
+   "lines": [
+    "095f3fe851",
+    "118a9ec041",
+    "3f42b674ca",
+    "538bde4abd",
+    "7dc41801e9",
+    "8627943976",
+    "89b91df19d",
+    "9707e44807",
+    "a90a5f96cd",
+    "b40a88d68e",
+    "d27e214f41",
+    "de45c9bc43",
+    "f07aa75c06"
+   ],
+   "page_hash": "aecfab2e9a3945e4"
+  },
+  "ssc-jobs": {
+   "baselined": true,
+   "failures": 0,
+   "had_postings": true
+  },
+  "standard-bank": {
+   "baselined": true,
+   "failures": 0,
+   "had_postings": true
+  },
+  "swakopmund": {
+   "baselined": true,
+   "failures": 0,
+   "had_postings": true
+  },
+  "swakopmund-portal": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "lines": [
+    "c9c819f589"
+   ],
+   "page_hash": "30cde870370ee89f"
+  },
+  "telecom-namibia": {
+   "failures": 1,
+   "last_error": "ConnectTimeout at https://training.telecom.na/recruitment/"
+  },
+  "telecom-namibia-adverts": {
+   "failures": 1,
+   "last_error": "content_selector '[itemprop=articleBody]' matches nothing on https://telecom.na/vacancies"
+  },
+  "transnamib": {
+   "baselined": true,
+   "failures": 0,
+   "gone": {},
+   "had_postings": true,
+   "lines": [
+    "696d1ce2f3",
+    "b1ca0d31f7",
+    "ef39d9faa1"
+   ],
+   "page_hash": "2d9de669f4833038"
+  },
+  "wce": {
+   "baselined": true,
+   "failures": 0,
+   "had_postings": true
+  }
+ },
+ "version": 1
+}
