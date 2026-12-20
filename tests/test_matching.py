@@ -20,7 +20,7 @@ def test_relevant_titles(cfg, title):
 @pytest.mark.parametrize("title", [
     "Internal Auditor", "International Trade Officer", "Submit it now", "Branch Manager",
     "Marketing Intern", "HR Graduate Trainee", "Maintenance Planner", "Tender: supply of chairs",
-    "Wilderness Guide", "Database Wizardry Candidate",
+    "Wilderness Guide", "Cloudy Bay Chef de Partie",
 ])
 def test_irrelevant_titles(cfg, title):
     assert not Matcher(cfg).is_relevant(post(title))
@@ -49,3 +49,22 @@ def test_page_change_signal(cfg):
 def test_keyword_special_characters_are_literal():
     assert KeywordSet(["C++", "node.js"]).found("C++ and node.js") == ["C++", "node.js"]
     assert not KeywordSet(["node.js"]).found("nodexjs")
+
+
+@pytest.mark.parametrize("title", [
+    "System Administrator", "Database Administrator", "Network Engineer", "Cloud Engineer", "DevOps Engineer",
+    "Full-Stack Engineer", "Artificial Intelligence Engineer", "BSc Computing", "It Officer", "I.T. Officer",
+    "Industrial Attachment", "Business Intelligence Analyst",
+])
+def test_titles_that_were_once_missed(cfg, title):
+    assert Matcher(cfg).is_relevant(post(title))
+
+
+def test_mixed_bursary_is_accepted_on_the_strength_of_its_text(cfg):
+    matcher = Matcher(cfg)
+    mixed = post("Bursaries 2027: Nursing, Engineering, Science")
+    assert matcher.needs_pdf(mixed) and not matcher.is_relevant(mixed)
+    mixed.pdf_text = "Fields: computer science, data analytics"
+    assert matcher.is_relevant(mixed)
+    assert not matcher.needs_pdf(post("Tender for chairs"))
+    assert not matcher.is_relevant(post("Procurement Officer", "computer, data, software"))

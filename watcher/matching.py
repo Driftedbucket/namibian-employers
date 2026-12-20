@@ -39,7 +39,9 @@ class Matcher:
     """Decides whether a posting is worth an email.
 
     1. A tech keyword in the title always wins ("ICT, HR and Marketing interns").
-    2. Otherwise an exclude keyword in the title rejects it.
+    2. Otherwise an exclude keyword in the title rejects it, unless the title also
+       has a programme keyword and the text has `pdf_min_matches` tech keywords
+       ("Bursaries: Nursing, Engineering, Science" may include computing).
     3. Otherwise any include keyword in the title or snippet accepts it.
     4. Otherwise the PDF text needs `pdf_min_matches` distinct include keywords.
 
@@ -61,11 +63,16 @@ class Matcher:
     def excluded_by_title(self, posting: Posting) -> bool:
         return not self.tech.found(posting.title) and bool(self.exclude.found(posting.title))
 
+    def needs_pdf(self, posting: Posting) -> bool:
+        """Can the text of the PDF still change the decision?"""
+        return not self.excluded_by_title(posting) or bool(self.programme.found(posting.title))
+
     def is_relevant(self, posting: Posting) -> bool:
         if posting.kind == "page-change":
             return bool(self._included(posting.snippet) or self.signals.found(posting.snippet))
         if self.excluded_by_title(posting):
-            return False
+            body = f"{posting.snippet}\n{posting.pdf_text}"
+            return bool(self.programme.found(posting.title)) and len(self.tech.found(body)) >= self.pdf_min
         if self._included(f"{posting.title}\n{posting.snippet}"):
             return True
         return bool(posting.pdf_text) and len(set(self._included(posting.pdf_text))) >= self.pdf_min
