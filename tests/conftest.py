@@ -16,7 +16,7 @@ from watcher.httpclient import FetchError, Response  # noqa: E402
 from watcher.models import Source  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures"
-FAST = {"delay_between_sources": 0, "delay_between_requests": 0, "retry_delay": 0}
+FAST = {"delay_between_sources": 0, "delay_between_requests": 0, "retry_delay": 0, "rate_limit_delay": 0}
 
 
 class FakeHttp:

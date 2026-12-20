@@ -14,6 +14,7 @@ import requests
 log = logging.getLogger("watcher.http")
 
 USER_AGENT = "namibia-job-watcher/1.0 (personal job-alert bot; a few requests every 6 hours)"
+MAX_RETRY_WAIT = 30
 TRANSIENT_STATUS = {408, 425, 429, 500, 502, 503, 504}
 
 
@@ -30,7 +31,7 @@ class RobotsDisallowed(FetchError):
 
 
 class _Transient(Exception):
-    pass
+    wait: float | None = None  # seconds the server asked us to wait
 
 
 @dataclass
@@ -90,7 +91,7 @@ class HttpClient:
             return self._once(method, url, max_bytes, **kwargs)
         except _Transient as exc:
             log.info("transient error, retrying once: %s", exc)
-            time.sleep(self.limits["retry_delay"])
+            time.sleep(self.limits["retry_delay"] if exc.wait is None else exc.wait)
         try:
             return self._once(method, url, max_bytes, **kwargs)
         except _Transient as exc:
@@ -102,7 +103,13 @@ class HttpClient:
         try:
             with self.session.request(method, url, timeout=self.limits["timeout"], stream=True, **kwargs) as r:
                 if r.status_code in TRANSIENT_STATUS:
-                    raise _Transient(f"HTTP {r.status_code} from {url}")
+                    error = _Transient(f"HTTP {r.status_code} from {url}")
+                    asked = r.headers.get("Retry-After", "")
+                    if asked.isdigit():
+                        error.wait = min(int(asked), MAX_RETRY_WAIT)
+                    elif r.status_code == 429:
+                        error.wait = self.limits["rate_limit_delay"]
+                    raise error
                 if r.status_code >= 400:
                     raise FetchError(f"HTTP {r.status_code} from {url}")
                 body = bytearray()

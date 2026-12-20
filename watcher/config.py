@@ -22,6 +22,7 @@ DEFAULT_LIMITS = {
     "delay_between_sources": 2,
     "delay_between_requests": 1,
     "retry_delay": 3,
+    "rate_limit_delay": 20,      # before the one retry after HTTP 429
     "max_page_bytes": 5_000_000,
     "max_pdf_bytes": 10_000_000,
     "max_pdf_pages": 15,

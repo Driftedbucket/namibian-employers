@@ -22,6 +22,8 @@ def server():
                 body = b"User-agent: *\nDisallow: /private\n"
             elif self.path == "/flaky" and hits.count("/flaky") == 1 or self.path == "/down":
                 status = 503
+            elif self.path == "/limited" and hits.count("/limited") == 1:
+                status = 429
             elif self.path == "/missing":
                 status = 404
             elif self.path == "/big":
@@ -29,6 +31,8 @@ def server():
             elif self.path == "/latin":
                 body = "caf\u00e9".encode("utf-8")
             self.send_response(status)
+            if self.path == "/limited":
+                self.send_header("Retry-After", "1")
             self.send_header("Content-Type", "text/plain" if self.path == "/robots.txt" else "text/html")
             self.end_headers()
             if self.path == "/drip":
@@ -92,3 +96,9 @@ def test_undeclared_charset_is_read_as_utf8(server, client):
 def test_bad_urls_are_fetch_errors(client, url):
     with pytest.raises(FetchError):
         client.get(url)
+
+
+def test_waits_as_long_as_the_server_asks(server, client):
+    started = time.monotonic()
+    assert client.get(server[0] + "/limited").text == "ok"
+    assert time.monotonic() - started >= 1
