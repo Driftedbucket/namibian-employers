@@ -1,57 +1,83 @@
 # Namibian job watcher
 
-Checks the career pages of Namibian employers every 6 hours and emails only the **new** internship,
-graduate, bursary and software/data/IT postings. Banks, insurers and regulators come first in the email.
-It runs on GitHub Actions; nothing needs to stay switched on at home.
+Reads the career pages of Namibian employers and writes a **PDF of everything that is open now**: internships, graduate
+programmes, bursaries and software/data/IT jobs. Each one comes with its description, requirements, closing date,
+links and an estimate of how likely you are to get an interview. Email about new postings is optional.
 
-## Setup
-
-1. Turn on 2-Step Verification for the Gmail account that will send the mail, then create an app password at
-   <https://myaccount.google.com/apppasswords>. Your normal Gmail password will not work.
-2. Add the secrets. Each command asks for the value, so it does not end up in your shell history:
-
-   ```
-   gh secret set SMTP_USER     # the Gmail address that sends
-   gh secret set SMTP_PASS     # the 16-character app password
-   gh secret set NOTIFY_TO     # where the alerts go
-   gh secret set NOTIFY_MODE   # smtp or issues; optional, smtp is the default
-   ```
-
-   In the browser: *Settings > Secrets and variables > Actions > New repository secret*.
-3. Start the first run: `gh workflow run watch.yml`, or *Actions > Watch job listings > Run workflow*.
-
-**The first run sends nothing.** It records everything that is online as already seen, in `seen.json`. From then on
-you only hear about new postings. To see what is open right now, run `python watch.py --dry-run --seed`.
-
-### Notification modes
-
-| `NOTIFY_MODE` | What happens |
-|---|---|
-| `smtp` | One email per run, grouped by employer. Sources that failed 3 runs in a row are listed at the end. |
-| `issues` | One GitHub issue per posting, labelled `listing`. GitHub emails you if you watch the repository. Issues in a public repository are public; email addresses and phone numbers are removed from the text. |
-
-Nothing new means no message. Once a week, on the first run from Monday on, a short heartbeat reports the number of
-sources checked, postings seen and failing sources. If it stops arriving, the watcher has stopped.
-
-## Run it locally
+## Make the report
 
 Needs Python 3.12 or newer.
 
 ```
 python -m venv .venv
 .venv\Scripts\activate          # Linux and macOS: source .venv/bin/activate
-pip install -r requirements-dev.txt
-python watch.py --dry-run --seed
+pip install -r requirements.txt
+python watch.py
 ```
+
+This takes 5 to 10 minutes, because it waits between requests. The PDF is written to `reports/opportunities-<date>.pdf`:
+
+1. An overview table, best chances first, with links to the details.
+2. The details of each opportunity.
+3. Openings that are unlikely to fit, and the main obstacle.
+4. All other openings on the same pages.
+5. Adverts that are closed or probably out of date.
+6. Sources that could not be read, and those you have to check yourself.
+
+**NEW** marks what was not there at the previous report. Local reports remember that in `reports/seen.json`.
 
 | Flag | Effect |
 |---|---|
-| `--dry-run` | Print what would be sent. Sends nothing and does not touch `seen.json`. |
-| `--seed` | Record everything as seen without sending. |
-| `--source <id>` | Run one source, even a disabled one. |
+| `--output <file>` | Write the PDF somewhere else. |
+| `--source <id>` | Read one source, even a disabled one. |
+| `--dry-run` | Print the result. Writes and sends nothing. |
+| `--notify smtp` | Email what is new instead of making a PDF. `issues` and `pdf` also work. |
+| `--seed` | Record everything as seen without reporting it. |
 | `--verbose` | More detail, including tracebacks of failures. |
 
-Run the tests with `python -m pytest`. They never use the network.
+## Interview chances
+
+Copy `profile.example.yaml` to `profile.yaml` and fill it in from your CV. Without it the report has no chances.
+
+The score is a **rule of thumb, not a statistic**. It starts from the kind of opening (an internship starts higher than a
+job), goes up for a computing field, skills you have and relevant projects, and goes down for a minimum average, age
+limit or years of experience you do not meet. It stops at 60%, because an advert cannot show how many others apply.
+The report lists the reasons, so you can disagree. The rules are in `watcher/judge.py`.
+
+`profile.yaml`, `*_cv/` and `reports/` are in `.gitignore`. Keep them there if your repository is public.
+
+## Run it on GitHub
+
+The workflow runs every 6 hours. By default it makes the same PDF without interview chances, because your profile is not
+in the repository. Download it from *Actions > Watch job listings > (a run) > Artifacts*. In a public repository anyone
+signed in to GitHub can do that. Start a run yourself with `gh workflow run watch.yml`.
+
+### Email instead (optional)
+
+1. Turn on 2-Step Verification for the Gmail account that will send the mail, then create an app password at
+   <https://myaccount.google.com/apppasswords>. Your normal Gmail password will not work.
+2. Add the secrets. Each command asks for the value, so it does not end up in your shell history:
+
+   ```
+   gh secret set NOTIFY_MODE   # smtp
+   gh secret set SMTP_USER     # the Gmail address that sends
+   gh secret set SMTP_PASS     # the 16-character app password
+   gh secret set NOTIFY_TO     # where the alerts go
+   ```
+
+| `NOTIFY_MODE` | What happens |
+|---|---|
+| `pdf` | The default: a PDF of everything that is open. |
+| `smtp` | One email per run with what is new, grouped by employer. Sources that failed 3 runs in a row are listed at the end. |
+| `issues` | One GitHub issue per new posting, labelled `listing`. Issues in a public repository are public; email addresses and phone numbers are removed from the text. |
+
+With `smtp` and `issues`, **the first run sends nothing**: it records what is online in `seen.json`, and later runs report
+only what is new. Nothing new means no message. Once a week, on the first run from Monday on, a short heartbeat reports
+the number of sources checked and failing. If it stops arriving, the watcher has stopped.
+
+## Run the tests
+
+`pip install -r requirements-dev.txt`, then `python -m pytest`. They never use the network.
 
 ## Choose what counts as relevant
 
@@ -77,7 +103,7 @@ Changing the keywords affects new postings only. Postings already in `seen.json`
      name: Example Bank
      url: https://example.com/careers
      type: html_links
-     financial: true             # puts it at the top of the email
+     financial: true             # puts it first in the email and among equals in the PDF
      fit: high                   # high, medium or low
      content_selector: main      # optional: the part of the page to watch
      link_selector: main a.job   # optional: which links are adverts
