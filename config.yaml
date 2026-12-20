@@ -24,7 +24,7 @@ include:
     - information and communication technology
     - information systems
     - informatics
-    - computer science
+    - computer
     - cyber*
     - systems
   programme:
@@ -34,6 +34,10 @@ include:
     - trainee
     - bursary
     - scholarship
+    - STEM
+    - learnership
+    - apprentice*
+    - talent development
     - WIL
     - work integrated learning
 
@@ -52,6 +56,13 @@ exclude:
   - RFQ
   - RFP
   - bidding
+  - chef
+  - legal
+  - nurse
+  - nursing
+  - driver
+  - electrician
+  - artisan
 
 # How many different include words a PDF must contain when its title matches nothing.
 pdf_min_matches: 2
