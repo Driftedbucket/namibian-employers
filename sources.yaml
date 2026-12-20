@@ -1,0 +1,10 @@
+sources:
+  - id: debeers-smartrecruiters
+    name: Debmarine Namibia / Namdeb (De Beers)
+    url: https://jobs.smartrecruiters.com/AngloAmericanDeBeersGroup
+    type: smartrecruiters
+    sector: Mining
+    fit: high
+    company: AngloAmericanDeBeersGroup
+    country: na
+    robots: false  # documented public API; its robots.txt only admits LinkedIn's bot
