@@ -12,15 +12,19 @@
   "0e098786b51195f00097dd5f": "2026-12-20T21:42:51+00:00",
   "125e417efb2cf5949311419b": "2026-12-20T21:42:51+00:00",
   "13d3b2fbfc29ea63701bc762": "2026-12-21T05:48:24+00:00",
+  "146ef78381b0437a8e6fbf8e": "2026-12-21T15:36:30+00:00",
   "1b20161f4d4077ed7fb85c80": "2026-12-20T21:42:51+00:00",
   "1c1ed4e8a3bda8b5500fa293": "2026-12-20T21:42:51+00:00",
   "1cc134543ef4ceb572bf2d15": "2026-12-20T21:42:51+00:00",
   "2061532002563bd47809fb74": "2026-12-20T21:42:51+00:00",
   "20668d52f891ac901b6cfcfd": "2026-12-20T21:42:51+00:00",
+  "207fddcd5cb7c26fab08fa6d": "2026-12-21T15:36:30+00:00",
   "264c25cdb65be5093b410673": "2026-12-20T21:42:51+00:00",
   "26a0b101ade701618a8dc5b7": "2026-12-20T21:42:51+00:00",
   "26c8e3ec5946dc8de307b0e4": "2026-12-21T05:48:24+00:00",
+  "277cb0bc2d8e84a17044c6e3": "2026-12-21T15:36:30+00:00",
   "27936ebc696277f7d15b87a9": "2026-12-20T21:42:51+00:00",
+  "2d14538dfd505f6cefcce058": "2026-12-21T15:36:30+00:00",
   "2d94c89ce891dd45a772a588": "2026-12-20T21:42:51+00:00",
   "2ff29bbba2870859d0b6c13b": "2026-12-20T21:42:51+00:00",
   "3b7d28fb623e57b0c1eaa500": "2026-12-20T21:42:51+00:00",
@@ -63,13 +67,16 @@
   "7e9df07f533bda6b563ac66d": "2026-12-20T21:42:51+00:00",
   "809e6fae9b3082529016dec5": "2026-12-20T21:42:51+00:00",
   "817dad5f27104d5b02ce4b13": "2026-12-20T21:42:51+00:00",
+  "8433575f09ee912089a1fb49": "2026-12-21T15:36:30+00:00",
   "84eb10f206aafc523ef18a5e": "2026-12-21T05:48:24+00:00",
   "86563e12c4f78f27a7792bd5": "2026-12-21T05:48:24+00:00",
   "87e65693af07e683c78d12d5": "2026-12-20T21:42:51+00:00",
   "8a15bee52bafe41c222a8826": "2026-12-21T05:48:24+00:00",
   "8b7319fe6545c809c5e24721": "2026-12-20T21:42:51+00:00",
   "8ef82b1ad69f90c845ffa4e5": "2026-12-20T21:42:51+00:00",
+  "943359c8717e240d85be7671": "2026-12-21T15:36:30+00:00",
   "94bb4b5d6d24bab22264fbc9": "2026-12-20T21:42:51+00:00",
+  "9a0c67894cd0aa9142c51d87": "2026-12-21T15:36:30+00:00",
   "9a981bb40c86c91c2652082c": "2026-12-21T05:48:24+00:00",
   "9c5daa1bbb85ff6ed050070e": "2026-12-20T21:42:51+00:00",
   "9e76207dab0719da7faf7744": "2026-12-20T21:42:51+00:00",
@@ -224,7 +231,8 @@
   },
   "debeers-smartrecruiters": {
    "baselined": true,
-   "failures": 0
+   "failures": 0,
+   "had_postings": true
   },
   "debmarine-bursaries": {
    "baselined": true,
@@ -260,7 +268,7 @@
    "page_hash": "bd9cc0a3d7742a90"
   },
   "fnb-namibia": {
-   "failures": 2,
+   "failures": 3,
    "last_error": "HTTP 429 from https://firstrand.wd3.myworkdayjobs.com/wday/cxs/firstrand/FRB/jobs"
   },
   "jobportunities": {
@@ -270,8 +278,9 @@
   },
   "meatco": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
+   "last_error": "content_selector 'section.about-style1-area' matches nothing on https://www.meatco.com.na/index/vacancies",
    "lines": [
     "487994f2f1"
    ],
@@ -279,9 +288,10 @@
   },
   "mtc-bursary": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
    "had_postings": true,
+   "last_error": "content_selector 'main' matches nothing on https://pravaone.io/mtc-bursary/",
    "lines": [
     "11c94a071a",
     "3100dc8182",
@@ -389,8 +399,9 @@
   },
   "namdeb-bursaries": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
+   "last_error": "content_selector '.wpb-content-wrapper' matches nothing on https://namdeb.com/opportunities/tertiary/",
    "lines": [
     "7914926782",
     "8716b88bc2",
@@ -400,8 +411,9 @@
   },
   "namdeb-vacancies": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
+   "last_error": "content_selector '.wpb-content-wrapper' matches nothing on https://namdeb.com/opportunities/vacancies/",
    "lines": [
     "03635dd0e4",
     "2715f5eb02",
@@ -418,8 +430,9 @@
   },
   "namport": {
    "baselined": true,
-   "failures": 0,
-   "had_postings": true
+   "failures": 1,
+   "had_postings": true,
+   "last_error": "content_selector '#content_div' matches nothing on https://www.namport.com.na/careers/28/"
   },
   "nampower-bursaries": {
    "baselined": true,
@@ -496,7 +509,7 @@
    "page_hash": "2de8567359dcc050"
   },
   "national-internship-programme": {
-   "failures": 2,
+   "failures": 3,
    "last_error": "ConnectTimeout at https://apinationalinternship.mtc.com.na/availableInternships/getAllOpenAvailableInternships"
   },
   "nedbank": {
@@ -525,9 +538,8 @@
   },
   "old-mutual-bursaries": {
    "baselined": true,
-   "failures": 1,
+   "failures": 0,
    "gone": {},
-   "last_error": "HTTP 403 from https://www.oldmutual.com.na/careers/bursaries",
    "lines": [
     "0010a0b1a7",
     "001aabd714",
@@ -595,30 +607,30 @@
   },
   "ongwediva": {
    "baselined": true,
-   "failures": 0,
-   "had_postings": true
+   "failures": 1,
+   "had_postings": true,
+   "last_error": "item_selector matches nothing at https://ongwediva.com.na/vacancies/"
   },
   "paratus": {
-   "failures": 2,
+   "failures": 3,
    "last_error": "ConnectionError at https://jobs-na.paratus.africa/jobs"
   },
   "parliament": {
-   "failures": 2,
+   "failures": 3,
    "last_error": "ConnectTimeout at https://www.parliament.na/vacancies/"
   },
   "parliament-adverts": {
-   "failures": 2,
+   "failures": 3,
    "last_error": "ConnectTimeout at https://www.parliament.na/job-openings/"
   },
   "pnet-capricorn": {
-   "failures": 2,
+   "failures": 3,
    "last_error": "ReadTimeout at https://www.pnet.co.za/cmp/en/Capricorn-6022/jobs"
   },
   "pnet-namibia": {
    "baselined": true,
-   "failures": 1,
-   "had_postings": true,
-   "last_error": "ReadTimeout at https://www.pnet.co.za/results/in-namibia?page=1"
+   "failures": 0,
+   "had_postings": true
   },
   "rossing": {
    "baselined": true,
@@ -641,13 +653,15 @@
   },
   "sanlam-allianz": {
    "baselined": true,
-   "failures": 0,
-   "had_postings": true
+   "failures": 1,
+   "had_postings": true,
+   "last_error": "item_selector matches nothing at https://sanlamallianz.com.na/careeropportunities"
   },
   "sanlam-allianz-bursary": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
+   "last_error": "content_selector '.bursary-page' matches nothing on https://sanlamallianz.com.na/bursary",
    "lines": [
     "02a63590df",
     "074e36d6c4",
@@ -819,9 +833,10 @@
   },
   "telecom-namibia-adverts": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
    "had_postings": true,
+   "last_error": "content_selector '[itemprop=articleBody]' matches nothing on https://telecom.na/vacancies",
    "lines": [
     "7dacd06329",
     "7df4f9f93c",
