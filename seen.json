@@ -7,6 +7,7 @@
   "059474c0f4e9f1c8aedc6249": "2026-12-20T21:42:51+00:00",
   "08a677f7fa87a9065d5be258": "2026-12-20T21:42:51+00:00",
   "09608bdfc2d68d8f15071660": "2026-12-20T21:42:51+00:00",
+  "09b16ecf7bf770bae9bdf2c6": "2026-12-22T23:13:21+00:00",
   "0a0cc34796fd21b4c7650234": "2026-12-20T21:42:51+00:00",
   "0af30235fe7dae817ef0e04f": "2026-12-20T21:42:51+00:00",
   "0e098786b51195f00097dd5f": "2026-12-20T21:42:51+00:00",
@@ -52,8 +53,10 @@
   "5a82211bb97cb96f9e2a1afb": "2026-12-20T21:42:51+00:00",
   "5ba15f95ed2774458780524f": "2026-12-20T21:42:51+00:00",
   "5bec0c10392c42b0133b3c43": "2026-12-20T21:42:51+00:00",
+  "5e63807aefd01601e1785662": "2026-12-22T23:13:21+00:00",
   "62e89f5afdd281d2e03c9992": "2026-12-20T21:42:51+00:00",
   "69f61b54965cf25c024a064f": "2026-12-21T05:48:24+00:00",
+  "6ba7fa0b9397f95acc9428c4": "2026-12-22T23:13:21+00:00",
   "6d09237657d156d38cb526c2": "2026-12-20T21:42:51+00:00",
   "719d5852a6b57f674166f694": "2026-12-20T21:42:51+00:00",
   "72edfd5db2b3e5230194fddb": "2026-12-20T21:42:51+00:00",
@@ -65,6 +68,7 @@
   "792cbd5cb132a8239b44993c": "2026-12-20T21:42:51+00:00",
   "7a261702cd833329a932ec81": "2026-12-20T21:42:51+00:00",
   "7b665377d48cf505ec6bf742": "2026-12-20T21:42:51+00:00",
+  "7cb3fbf03a9d558aa79ae336": "2026-12-22T23:13:21+00:00",
   "7e9df07f533bda6b563ac66d": "2026-12-20T21:42:51+00:00",
   "809e6fae9b3082529016dec5": "2026-12-20T21:42:51+00:00",
   "817dad5f27104d5b02ce4b13": "2026-12-20T21:42:51+00:00",
@@ -87,6 +91,7 @@
   "b8c56101e557a85f5bce5cb6": "2026-12-20T21:42:51+00:00",
   "ba2154403c20a6611933c7e9": "2026-12-20T21:42:51+00:00",
   "bc5c4c7c67b35adb0d3bfacc": "2026-12-20T21:42:51+00:00",
+  "c4f3a7d06fc49e412345263b": "2026-12-22T23:13:21+00:00",
   "cd9708606052ee373c42652a": "2026-12-20T21:42:51+00:00",
   "d4abdd3a3bb07d2ca6c19437": "2026-12-20T21:42:51+00:00",
   "d7a240052bca145449a1bba6": "2026-12-20T21:42:51+00:00",
@@ -270,7 +275,7 @@
    "page_hash": "bd9cc0a3d7742a90"
   },
   "fnb-namibia": {
-   "failures": 5,
+   "failures": 6,
    "last_error": "HTTP 429 from https://firstrand.wd3.myworkdayjobs.com/wday/cxs/firstrand/FRB/jobs"
   },
   "jobportunities": {
@@ -506,7 +511,7 @@
    "page_hash": "2de8567359dcc050"
   },
   "national-internship-programme": {
-   "failures": 5,
+   "failures": 6,
    "last_error": "ConnectTimeout at https://apinationalinternship.mtc.com.na/availableInternships/getAllOpenAvailableInternships"
   },
   "nedbank": {
@@ -535,7 +540,7 @@
   },
   "old-mutual-bursaries": {
    "baselined": true,
-   "failures": 2,
+   "failures": 3,
    "gone": {},
    "last_error": "HTTP 403 from https://www.oldmutual.com.na/careers/bursaries",
    "lines": [
@@ -609,15 +614,15 @@
    "had_postings": true
   },
   "paratus": {
-   "failures": 5,
+   "failures": 6,
    "last_error": "ConnectionError at https://jobs-na.paratus.africa/jobs"
   },
   "parliament": {
-   "failures": 5,
+   "failures": 6,
    "last_error": "ConnectTimeout at https://www.parliament.na/vacancies/"
   },
   "parliament-adverts": {
-   "failures": 5,
+   "failures": 6,
    "last_error": "ConnectTimeout at https://www.parliament.na/job-openings/"
   },
   "pnet-capricorn": {
@@ -843,14 +848,19 @@
   "transnamib": {
    "baselined": true,
    "failures": 0,
-   "gone": {},
+   "gone": {
+    "696d1ce2f3": "2026-12-23",
+    "ef39d9faa1": "2026-12-23"
+   },
    "had_postings": true,
    "lines": [
-    "696d1ce2f3",
+    "3b59fe588c",
+    "4dd90080f3",
+    "62e71d28b0",
     "b1ca0d31f7",
-    "ef39d9faa1"
+    "fe47e59440"
    ],
-   "page_hash": "2d9de669f4833038"
+   "page_hash": "b7b3fc51ba034967"
   },
   "wce": {
    "baselined": true,
