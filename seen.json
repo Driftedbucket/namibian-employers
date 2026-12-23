@@ -72,6 +72,7 @@
   "7e9df07f533bda6b563ac66d": "2026-12-20T21:42:51+00:00",
   "809e6fae9b3082529016dec5": "2026-12-20T21:42:51+00:00",
   "817dad5f27104d5b02ce4b13": "2026-12-20T21:42:51+00:00",
+  "81e8e39c18aba567ca2288cb": "2026-12-23T13:56:14+00:00",
   "8433575f09ee912089a1fb49": "2026-12-21T15:36:30+00:00",
   "84eb10f206aafc523ef18a5e": "2026-12-21T05:48:24+00:00",
   "86563e12c4f78f27a7792bd5": "2026-12-21T05:48:24+00:00",
@@ -85,14 +86,18 @@
   "9a981bb40c86c91c2652082c": "2026-12-21T05:48:24+00:00",
   "9c5daa1bbb85ff6ed050070e": "2026-12-20T21:42:51+00:00",
   "9e76207dab0719da7faf7744": "2026-12-20T21:42:51+00:00",
+  "9ee24ee54c45bc6a6febd0a8": "2026-12-23T13:56:14+00:00",
   "a30c0e3d1121f2278f31b1eb": "2026-12-20T21:42:51+00:00",
   "a52884a20542b82bc9790e95": "2026-12-20T21:42:51+00:00",
   "a9121256749d4a57d3001df8": "2026-12-20T21:42:51+00:00",
+  "b4d93d07131032a8b0279d46": "2026-12-23T13:56:14+00:00",
   "b8c56101e557a85f5bce5cb6": "2026-12-20T21:42:51+00:00",
   "ba2154403c20a6611933c7e9": "2026-12-20T21:42:51+00:00",
   "bc5c4c7c67b35adb0d3bfacc": "2026-12-20T21:42:51+00:00",
+  "bf516f265115e91243d2147b": "2026-12-23T13:56:14+00:00",
   "c4f3a7d06fc49e412345263b": "2026-12-22T23:13:21+00:00",
   "cd9708606052ee373c42652a": "2026-12-20T21:42:51+00:00",
+  "d301b8d167244a50436122cb": "2026-12-23T13:56:14+00:00",
   "d4abdd3a3bb07d2ca6c19437": "2026-12-20T21:42:51+00:00",
   "d7a240052bca145449a1bba6": "2026-12-20T21:42:51+00:00",
   "d7f461f1d176a503b2a8edf9": "2026-12-20T21:42:51+00:00",
@@ -275,7 +280,7 @@
    "page_hash": "bd9cc0a3d7742a90"
   },
   "fnb-namibia": {
-   "failures": 7,
+   "failures": 8,
    "last_error": "HTTP 429 from https://firstrand.wd3.myworkdayjobs.com/wday/cxs/firstrand/FRB/jobs"
   },
   "jobportunities": {
@@ -511,7 +516,7 @@
    "page_hash": "2de8567359dcc050"
   },
   "national-internship-programme": {
-   "failures": 7,
+   "failures": 8,
    "last_error": "ConnectTimeout at https://apinationalinternship.mtc.com.na/availableInternships/getAllOpenAvailableInternships"
   },
   "nedbank": {
@@ -540,7 +545,7 @@
   },
   "old-mutual-bursaries": {
    "baselined": true,
-   "failures": 4,
+   "failures": 5,
    "gone": {},
    "last_error": "HTTP 403 from https://www.oldmutual.com.na/careers/bursaries",
    "lines": [
@@ -614,15 +619,15 @@
    "had_postings": true
   },
   "paratus": {
-   "failures": 7,
+   "failures": 8,
    "last_error": "ConnectionError at https://jobs-na.paratus.africa/jobs"
   },
   "parliament": {
-   "failures": 7,
+   "failures": 8,
    "last_error": "ConnectTimeout at https://www.parliament.na/vacancies/"
   },
   "parliament-adverts": {
-   "failures": 7,
+   "failures": 8,
    "last_error": "ConnectTimeout at https://www.parliament.na/job-openings/"
   },
   "pnet-capricorn": {
