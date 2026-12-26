@@ -285,7 +285,7 @@
   },
   "fnb-namibia": {
    "baselined": true,
-   "failures": 6,
+   "failures": 7,
    "had_postings": true,
    "last_error": "HTTP 429 from https://firstrand.wd3.myworkdayjobs.com/wday/cxs/firstrand/FRB/jobs"
   },
@@ -305,9 +305,10 @@
   },
   "mtc-bursary": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
    "had_postings": true,
+   "last_error": "HTTP 500 from https://pravaone.io/mtc-bursary/",
    "lines": [
     "11c94a071a",
     "3100dc8182",
@@ -522,7 +523,7 @@
    "page_hash": "2de8567359dcc050"
   },
   "national-internship-programme": {
-   "failures": 15,
+   "failures": 16,
    "last_error": "ConnectTimeout at https://apinationalinternship.mtc.com.na/availableInternships/getAllOpenAvailableInternships"
   },
   "nedbank": {
@@ -551,7 +552,7 @@
   },
   "old-mutual-bursaries": {
    "baselined": true,
-   "failures": 12,
+   "failures": 13,
    "gone": {},
    "last_error": "HTTP 403 from https://www.oldmutual.com.na/careers/bursaries",
    "lines": [
@@ -625,15 +626,15 @@
    "had_postings": true
   },
   "paratus": {
-   "failures": 15,
+   "failures": 16,
    "last_error": "ConnectionError at https://jobs-na.paratus.africa/jobs"
   },
   "parliament": {
-   "failures": 15,
+   "failures": 16,
    "last_error": "ConnectTimeout at https://www.parliament.na/vacancies/"
   },
   "parliament-adverts": {
-   "failures": 15,
+   "failures": 16,
    "last_error": "ConnectTimeout at https://www.parliament.na/job-openings/"
   },
   "pnet-capricorn": {
