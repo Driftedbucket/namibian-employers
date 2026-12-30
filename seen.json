@@ -32,6 +32,7 @@
   "3b7d28fb623e57b0c1eaa500": "2026-12-20T21:42:51+00:00",
   "3c2a01d23e9bc4f872d4675b": "2026-12-20T21:42:51+00:00",
   "3db924b3a393fac40462206c": "2026-12-21T05:48:24+00:00",
+  "43febcac5c1a401c06a8688c": "2026-12-30T23:41:48+00:00",
   "45d0bf71e6266f780b9ae908": "2026-12-20T21:42:51+00:00",
   "473e5485403fb7f8a03e83b8": "2026-12-20T21:42:51+00:00",
   "48471670fb1f4e27b87c1489": "2026-12-20T21:42:51+00:00",
@@ -292,8 +293,9 @@
   "fnb-namibia": {
    "baselined": true,
    "empty_runs": 1,
-   "failures": 0,
-   "had_postings": true
+   "failures": 1,
+   "had_postings": true,
+   "last_error": "HTTP 429 from https://firstrand.wd3.myworkdayjobs.com/wday/cxs/firstrand/FRB/jobs"
   },
   "jobportunities": {
    "baselined": true,
@@ -302,8 +304,9 @@
   },
   "meatco": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
+   "last_error": "content_selector 'section.about-style1-area' matches nothing on https://www.meatco.com.na/index/vacancies",
    "lines": [
     "487994f2f1"
    ],
@@ -311,9 +314,10 @@
   },
   "mtc-bursary": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
    "had_postings": true,
+   "last_error": "content_selector 'main' matches nothing on https://pravaone.io/mtc-bursary/",
    "lines": [
     "11c94a071a",
     "3100dc8182",
@@ -425,8 +429,9 @@
   },
   "namdeb-bursaries": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
+   "last_error": "content_selector '.wpb-content-wrapper' matches nothing on https://namdeb.com/opportunities/tertiary/",
    "lines": [
     "7914926782",
     "8716b88bc2",
@@ -436,8 +441,9 @@
   },
   "namdeb-vacancies": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
+   "last_error": "content_selector '.wpb-content-wrapper' matches nothing on https://namdeb.com/opportunities/vacancies/",
    "lines": [
     "03635dd0e4",
     "2715f5eb02",
@@ -454,8 +460,9 @@
   },
   "namport": {
    "baselined": true,
-   "failures": 0,
-   "had_postings": true
+   "failures": 1,
+   "had_postings": true,
+   "last_error": "content_selector '#content_div' matches nothing on https://www.namport.com.na/careers/28/"
   },
   "nampower-bursaries": {
    "baselined": true,
@@ -532,7 +539,7 @@
    "page_hash": "2de8567359dcc050"
   },
   "national-internship-programme": {
-   "failures": 26,
+   "failures": 27,
    "last_error": "ConnectTimeout at https://apinationalinternship.mtc.com.na/availableInternships/getAllOpenAvailableInternships"
   },
   "nedbank": {
@@ -561,7 +568,7 @@
   },
   "old-mutual-bursaries": {
    "baselined": true,
-   "failures": 1,
+   "failures": 2,
    "gone": {},
    "last_error": "HTTP 403 from https://www.oldmutual.com.na/careers/bursaries",
    "lines": [
@@ -631,19 +638,20 @@
   },
   "ongwediva": {
    "baselined": true,
-   "failures": 0,
-   "had_postings": true
+   "failures": 1,
+   "had_postings": true,
+   "last_error": "item_selector matches nothing at https://ongwediva.com.na/vacancies/"
   },
   "paratus": {
-   "failures": 26,
+   "failures": 27,
    "last_error": "ConnectionError at https://jobs-na.paratus.africa/jobs"
   },
   "parliament": {
-   "failures": 26,
-   "last_error": "ConnectionError at https://www.parliament.na/vacancies/"
+   "failures": 27,
+   "last_error": "ConnectTimeout at https://www.parliament.na/vacancies/"
   },
   "parliament-adverts": {
-   "failures": 26,
+   "failures": 27,
    "last_error": "ConnectTimeout at https://www.parliament.na/job-openings/"
   },
   "pnet-capricorn": {
@@ -678,13 +686,15 @@
   },
   "sanlam-allianz": {
    "baselined": true,
-   "failures": 0,
-   "had_postings": true
+   "failures": 1,
+   "had_postings": true,
+   "last_error": "item_selector matches nothing at https://sanlamallianz.com.na/careeropportunities"
   },
   "sanlam-allianz-bursary": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
+   "last_error": "content_selector '.bursary-page' matches nothing on https://sanlamallianz.com.na/bursary",
    "lines": [
     "02a63590df",
     "074e36d6c4",
@@ -816,7 +826,7 @@
   },
   "ssc-jobs": {
    "baselined": true,
-   "empty_runs": 1,
+   "empty_runs": 2,
    "failures": 0,
    "had_postings": true
   },
@@ -857,9 +867,10 @@
   },
   "telecom-namibia-adverts": {
    "baselined": true,
-   "failures": 0,
+   "failures": 1,
    "gone": {},
    "had_postings": true,
+   "last_error": "content_selector '[itemprop=articleBody]' matches nothing on https://telecom.na/vacancies",
    "lines": [
     "7dacd06329",
     "7df4f9f93c",
